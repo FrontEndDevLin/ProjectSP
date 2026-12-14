@@ -41,6 +41,9 @@ export default class DamageManager extends OBT_UIManager {
     }
 
     public initRootNode() {
+        if (this.damageTxtRootNode) {
+            return;
+        }
         this.damageTxtRootNode = this.mountEmptyNode({ nodeName: "DamageTxtBox", parentNode: ProcessManager.instance.unitRootNode });
     }
 
@@ -136,6 +139,10 @@ export default class DamageManager extends OBT_UIManager {
     public recoverDamageTxtNode(node: Node) {
         this.damageTxtRootNode.removeChild(node);
         this.damageTxtNodePool.put(node);
+    }
+
+    protected onDestroy(): void {
+        DamageManager.instance = null;
     }
 
     update(deltaTime: number) {

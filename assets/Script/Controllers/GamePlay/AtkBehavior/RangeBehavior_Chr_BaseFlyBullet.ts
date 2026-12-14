@@ -1,10 +1,10 @@
 import { _decorator, Vec3 } from 'cc';
 import { RangeBehaviorBase_Chr } from './RangeBehaviorBase_Chr';
 import { EMYInfo } from '../../../Common/Namespace';
-import CHRManager from '../../../CManager/CHRManager';
 import { getVectorByAngle, transportWorldPosition } from '../../../Common/utils';
 import RealTimeEventManager from '../../../CManager/RealTimeEventManager';
 import BulletManager from '../../../CManager/BulletManager';
+import OBT_AudioManager from '../../../Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 /**
@@ -38,6 +38,8 @@ export class RangeBehavior_Chr_BaseFlyBullet extends RangeBehaviorBase_Chr {
             angle -= 180;
         }
         let vector = getVectorByAngle(angle);
+
+        OBT_AudioManager.instance.playAudio("gunshot");
 
         // console.log(Vec3.angle(v3(1,0,0), {x: vecX, y: vecY, z: 0}));
         // console.log(Number((Math.atan(vecY / vecX)).toFixed(2)));

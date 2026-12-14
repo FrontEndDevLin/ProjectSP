@@ -119,4 +119,13 @@ export default class LevelCtrl extends BaseCtrl {
 
         return quality || ITEM_QUALITY.LV1;
     }
+
+    public onDestory(): void {
+        super.onDestory();
+        this._levelUpCnt = 0;
+        this.level = 0;
+        this.expTotal = 0;
+        this.expCurrent = 0;
+        LevelCtrl.instance = null;
+    }
 }

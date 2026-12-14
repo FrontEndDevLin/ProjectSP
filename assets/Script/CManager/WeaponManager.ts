@@ -2,7 +2,7 @@ import { _decorator, Component, Node, Prefab, Vec3, tween, v3, find, NodePool } 
 import OBT_UIManager from "../Manager/OBT_UIManager";
 import { BulletInfo, WeaponInfo } from '../Common/Namespace';
 import DBManager from './DBManager';
-import WeaponBase from '../Controllers/GamePlay/Weapons/WeaponBase';
+// import WeaponBase from '../Controllers/GamePlay/Weapons/WeaponBase';
 import { Weapon_def, IWeapon_def } from '../Controllers/GamePlay/Weapons/Weapon_def';
 import BulletManager from './BulletManager';
 import { copyObject } from '../Common/utils';
@@ -31,6 +31,9 @@ export default class WeaponManager extends OBT_UIManager {
     }
 
     public initRootNode() {
+        if (this.weaponRootNode) {
+            return;
+        }
         this.weaponRootNode = this.mountEmptyNode({ nodeName: "WeaponBox", parentNode: ProcessManager.instance.unitRootNode });
     }
 
@@ -44,17 +47,17 @@ export default class WeaponManager extends OBT_UIManager {
         return deepCopy ? copyObject(weaponData) : weaponData;
     }
 
-    public getWeaponCtxById(weaponId: string): WeaponBase {
-        const weaponData: WeaponInfo.Weapon = this.getWeaponDataById(weaponId);
-        if (weaponData.bullet) {
-            const bulletRealTimeAttr: BulletInfo.BulletRealTimeAttr = BulletManager.instance.getBulletRealTimeAttr(weaponData.bullet);
-            Object.assign(weaponData, bulletRealTimeAttr);
-        }
-        if (weaponData) {
-            return new Weapon_def[weaponId](weaponData);
-        }
-        return null;
-    }
+    // public getWeaponCtxById(weaponId: string): WeaponBase {
+    //     const weaponData: WeaponInfo.Weapon = this.getWeaponDataById(weaponId);
+    //     if (weaponData.bullet) {
+    //         const bulletRealTimeAttr: BulletInfo.BulletRealTimeAttr = BulletManager.instance.getBulletRealTimeAttr(weaponData.bullet);
+    //         Object.assign(weaponData, bulletRealTimeAttr);
+    //     }
+    //     if (weaponData) {
+    //         return new Weapon_def[weaponId](weaponData);
+    //     }
+    //     return null;
+    // }
 
     public getIWeaponCtxById(weaponCode: string): WeaponBasic {
         const iWeaponData: WeaponInfo.IWeapon = this.getIWeaponDataById(weaponCode);
@@ -66,5 +69,9 @@ export default class WeaponManager extends OBT_UIManager {
             }
         }
         return null;
+    }
+
+    protected onDestroy(): void {
+        WeaponManager.instance = null;
     }
 }

@@ -21,11 +21,15 @@ export default class DBManager extends OBT_UIManager {
 
     }
 
-    public getDBData(dbPath: string): any {
-        const assets = OBT.instance.resourceManager.getJSONAssets(dbPath) as JsonAsset;
+    public getDBData(dbPath: string, isCommon: boolean = false): any {
+        const assets = OBT.instance.resourceManager.getJSONAssets(dbPath, isCommon) as JsonAsset;
         if (assets) {
             return copyObject(assets.json);
         }
+    }
+
+    protected onDestroy(): void {
+        DBManager.instance = null;
     }
 
     update(deltaTime: number) {

@@ -8,6 +8,7 @@ import { GamePlayEventOptions, ItemInfo, WarCoreInfo, WeaponInfo } from "../../.
 import { copyObject } from "../../../Common/utils";
 import WeaponBasic from "../Weapons/WeaponBasic";
 import WeaponBase from "../Weapons/WeaponBase";
+import { HP_STATUS } from "../../../CManager/CHRManager";
 import ItemBasic from "./ItemBasic";
 import { BehaviorBase } from "../AtkBehavior/BehaviorBase";
 
@@ -69,6 +70,8 @@ export default class ItemSpec extends ItemBasic {
     public onEnterWave() {};
 
     public onExitWave() {};
+
+    public onHpChange(hpStatus: HP_STATUS) {}
 
     public onUpdate(dt: number) {};
 }

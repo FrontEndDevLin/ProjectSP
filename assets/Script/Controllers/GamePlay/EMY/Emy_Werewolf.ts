@@ -17,6 +17,7 @@ export class Emy_Werewolf extends EmyBasic1 {
     protected moveBehavior1: string = "SurroundAndDash";
 
     protected weapon1: string = "Weapon_Emy_Werewolf";
+    protected effectName: string = "EmyEffect_Werewolf";
 
     // public playSpinAnimation() {
     //     this.stopMove();

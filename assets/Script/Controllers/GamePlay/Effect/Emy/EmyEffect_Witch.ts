@@ -7,4 +7,5 @@ const { ccclass, property } = _decorator;
 @ccclass('EmyEffect_Witch')
 export class EmyEffect_Witch extends EmyEffect {
     protected spriteNodePaths: string[] = ["PIC01", "PIC02"];
+    protected flashSpriteNodePaths: string[] = ["PIC01", "PIC02"];
 }

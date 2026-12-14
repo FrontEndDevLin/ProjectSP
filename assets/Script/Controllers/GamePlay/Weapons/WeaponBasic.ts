@@ -400,7 +400,7 @@ export default class WeaponBasic {
         }
         if (crit_dmg_rate) {
             let color: string = crit_rate >= this.orgInf.crit_rate[this.quality - 1] ? COLOR.SUCCESS : COLOR.DANGER;
-            let colorTxt: string = `<color=${color}>${crit_rate * 100}%</color>`;
+            let colorTxt: string = `<color=${color}>${getFloatNumber(crit_rate * 100)}%</color>`;
             return `暴击: ${crit_dmg_rate}倍|${colorTxt}概率`;
         }
         return "";

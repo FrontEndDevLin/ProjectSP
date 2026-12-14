@@ -3,6 +3,7 @@ import OBT_Component from '../../OBT_Component';
 import { CHRInfo, GamePlayEvent } from '../../Common/Namespace';
 import CHRManager from '../../CManager/CHRManager';
 import OBT from '../../OBT';
+import OBT_AudioManager from '../../Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('GUI_Prop')
@@ -30,12 +31,15 @@ export class GUI_Prop extends OBT_Component {
         if (this._activeAttrTab === i) {
             return;
         }
+        OBT_AudioManager.instance.playAudio("click");
         let tabNodeList: Node[] = this.view("GUI_PropWrap/Tabs").children;
 
-        tabNodeList[this._activeAttrTab].children[0].getComponent(Sprite).color = new Color(245, 245, 245, 0);
-        tabNodeList[this._activeAttrTab].children[1].getComponent(Label).color = new Color(245, 245, 245);
-        tabNodeList[i].children[0].getComponent(Sprite).color = new Color(245, 245, 245);
-        tabNodeList[i].children[1].getComponent(Label).color = new Color(51, 51, 51);
+        tabNodeList[this._activeAttrTab].children[0].getComponent(Sprite).color = new Color(26, 27, 32, 0);
+        tabNodeList[this._activeAttrTab].children[1].getComponent(Label).color = new Color(138, 141, 148);
+        tabNodeList[this._activeAttrTab].children[2].active = false;
+        tabNodeList[i].children[0].getComponent(Sprite).color = new Color(34, 37, 44);
+        tabNodeList[i].children[1].getComponent(Label).color = new Color(232, 232, 230);
+        tabNodeList[i].children[2].active = true;
 
         this._activeAttrTab = i;
 

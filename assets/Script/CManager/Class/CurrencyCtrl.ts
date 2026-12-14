@@ -1,7 +1,7 @@
 import { _decorator, Component, Node } from 'cc';
 import { BaseCtrl } from './BaseCtrl';
 import OBT from '../../OBT';
-import { GamePlayEvent } from '../../Common/Namespace';
+import { CHRInfo, GamePlayEvent } from '../../Common/Namespace';
 const { ccclass, property } = _decorator;
 
 /**
@@ -11,7 +11,7 @@ export class CurrencyCtrl extends BaseCtrl {
     static instance: CurrencyCtrl = null;
 
     // 金币量
-    private _currency: number = 200;
+    private _currency: number = 0;
     // 库存量
     private _storage: number = 0;
 
@@ -22,6 +22,11 @@ export class CurrencyCtrl extends BaseCtrl {
         } else {
             return CurrencyCtrl.instance;
         }
+    }
+
+    public init(slot: CHRInfo.CHRSlot) {
+        this._currency = slot.currency;
+        this._storage = slot.storage;
     }
 
     public getCurrency() {
@@ -47,6 +52,13 @@ export class CurrencyCtrl extends BaseCtrl {
         }
         this._storage += n;
         OBT.instance.eventCenter.emit(GamePlayEvent.CURRENCY.STORAGE_CHANGE);
+    }
+
+    public onDestory(): void {
+        super.onDestory();
+        // this._currency = 0;
+        // this._storage = 0;
+        CurrencyCtrl.instance = null;
     }
 }
 

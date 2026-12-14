@@ -16,6 +16,8 @@ export class Emy_Elite01 extends EmyElite {
     protected effectName: string = "EmyEffect_Elite01";
     protected effect: EmyEffect_Elite01;
 
+    public phaseHpLine1: number = 0.8;
+
     protected showHpBar: boolean = true;
 
     protected onInit(): void {

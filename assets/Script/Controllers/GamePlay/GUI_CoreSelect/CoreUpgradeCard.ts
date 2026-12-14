@@ -12,6 +12,7 @@ import ItemsManager from '../../../CManager/ItemsManager';
 import ItemBase from '../Items/ItemBase';
 import ItemBasic from '../Items/ItemBasic';
 import ItemSpec from '../Items/ItemSpec';
+import OBT_AudioManager from '../../../Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('CoreUpgradeCard')
@@ -40,10 +41,11 @@ export class CoreUpgradeCard extends OBT_Component {
 
         let quality = item.props.quality || ITEM_QUALITY.LV1;
         let uiConfg: ItemInfo.CardUIConfig = ItemsManager.instance.itemCardUIConfigMap[quality];
-        let borderAssets: SpriteFrame = OBT.instance.resourceManager.getSpriteFrameAssets(`Border/${uiConfg.border}`);
-        this.view("Border").getComponent(Sprite).spriteFrame = borderAssets;
+        // let borderAssets: SpriteFrame = OBT.instance.resourceManager.getSpriteFrameAssets(`Border/${uiConfg.border}`);
+        this.view("Border").getComponent(Sprite).color = uiConfg.borderColor;
+        this.view("Container/Head/PicWrap").getComponent(Sprite).color = uiConfg.borderColor;
 
-        this.view("Background").getComponent(Sprite).color = uiConfg.background;
+        // this.view("Background").getComponent(Sprite).color = uiConfg.background;
         this.view("Container/Head/TitleWrap/CoreName").getComponent(Label).color = uiConfg.color;
 
         this.view("Container/Head/PicWrap/Pic").getComponent(Sprite).spriteFrame = item.getAssets();
@@ -153,6 +155,7 @@ export class CoreUpgradeCard extends OBT_Component {
         }
         if (ProcessManager.instance.gameNode === GAME_NODE.CORE_UPGRADE) {
             WarCoreManager.instance.mountUpgradePack(this._item.props.code);
+            OBT_AudioManager.instance.playAudio("buy");
             this.hideNodeByPath();
             this._item = null;
         }

@@ -1,10 +1,11 @@
 import { _decorator, Component, Node, tween, UITransform, v3, Vec3 } from 'cc';
 import OBT_Component from '../../../OBT_Component';
-import { getDistance } from '../../../Common/utils';
+import { getDistance, getRandomNumber } from '../../../Common/utils';
 import CHRManager from '../../../CManager/CHRManager';
 import { GamePlayEvent, PIXEL_UNIT } from '../../../Common/Namespace';
 import DropItemManager from '../../../CManager/DropItemManager';
 import OBT from '../../../OBT';
+import OBT_AudioManager from '../../../Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 /**
@@ -45,6 +46,7 @@ export class ExpBlock extends OBT_Component {
             .to(0.1, { position: targetVec })
             .call(() => {
                 this._droping = false;
+                this.checkAutoAbsorb();
             })
         .start();
     }
@@ -55,6 +57,23 @@ export class ExpBlock extends OBT_Component {
         this._init = false;
         if (this.node.OBT_param2) {
             this.node.OBT_param2.absorbing = false;
+        }
+    }
+
+    // 检查是否被自动拾取, 由角色的auto_pick_rate属性决定
+    private checkAutoAbsorb() {
+        let autoPickRate: number = CHRManager.instance.propCtx.getPropRealValue("auto_pick_rate");
+        if (autoPickRate <= 0) {
+            return;
+        } else {
+            if (autoPickRate >= 100) {
+                this.node.OBT_param2.absorbing = true;
+            } else {
+                let randomNum: number = getRandomNumber(0, 100);
+                if (randomNum <= autoPickRate) {
+                    this.node.OBT_param2.absorbing = true;
+                }
+            }
         }
     }
 
@@ -80,7 +99,7 @@ export class ExpBlock extends OBT_Component {
         let nodeLoc: Vec3 = this.node.position;
         let dis: number = getDistance(nodeLoc, crtLoc);
         if (dis <= 20) {
-            // temp 可以做爆裂开的粒子效果
+            OBT_AudioManager.instance.playAudio("absorb");
             OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.PICK_UP_EXP, this._expCnt);
             DropItemManager.instance.recoverExpBlock(this.node);
             DropItemManager.instance.expBlockParticleCtrl.createDieParticle(nodeLoc, 3);

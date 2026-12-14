@@ -1,0 +1,30 @@
+{
+    "lock": {
+        "path": "SFX/lock",
+        "type": 1
+    },
+    "refresh": {
+        "path": "SFX/refresh",
+        "type": 1
+    },
+    "buy": {
+        "path": "SFX/buy",
+        "type": 1
+    },
+    "click": {
+        "path": "SFX/click",
+        "type": 1
+    },
+    "unable": {
+        "path": "SFX/unable",
+        "type": 1
+    },
+    "absorb": {
+        "path": "SFX/absorb",
+        "type": 1
+    },
+    "gunshot": {
+        "path": "SFX/soundza-theatrical-cap-gun-gunshot",
+        "type": 1
+    }
+}

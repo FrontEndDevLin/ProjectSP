@@ -58,4 +58,8 @@ export class BaseCtrl {
             }
         }
     }
+
+    public onDestory() {
+        this._eventMap = {};
+    }
 }

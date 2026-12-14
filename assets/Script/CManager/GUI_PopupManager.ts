@@ -4,9 +4,11 @@ import ProcessManager from "./ProcessManager";
 import { CHRInfo, SCREEN_WIDTH } from "../Common/Namespace";
 import { PropBoard_Popup } from "../Controllers/GamePlay/GUI_Popup/PropBoard_Popup";
 import GUI_PopupManagerBase, { PopupMethodsMap } from "./GUI_PopupManagerBase";
+import { Confirm_Popup } from "../Controllers/GamePlay/GUI_Popup/Confirm_Popup";
 
 export enum POPUP_NAME {
-    SIDE_PROP = 1
+    SIDE_PROP = 1,
+    CONFIRM_DIALOG = 2
 }
 
 /**
@@ -24,8 +26,12 @@ export default class GUI_PopupManager extends GUI_PopupManagerBase {
     private _propBoardNode: Node;
     private _propBoardCtx: PropBoard_Popup;
 
+    private _confirmDialogNode: Node;
+    private _confirmDialogCtx: Confirm_Popup;
+
     protected popupMethodsMap: PopupMethodsMap = {
-        [POPUP_NAME.SIDE_PROP]: [this._showPropBoardPopup, this._closePropBoardPopup]
+        [POPUP_NAME.SIDE_PROP]: [this._showPropBoardPopup, this._closePropBoardPopup],
+        [POPUP_NAME.CONFIRM_DIALOG]: [this._showConfirmDialog]
     }
 
     protected onLoad(): void {
@@ -51,7 +57,7 @@ export default class GUI_PopupManager extends GUI_PopupManagerBase {
             this._propBoardCtx.initBoard();
         }
 
-        this.showMask();
+        this.showMask(false);
         let position: Vec3 = v3(-SCREEN_WIDTH / 2, 0, 0);
         let popupUITransform: UITransform = this._propBoardNode.getComponent(UITransform);
         this._propBoardNode.setPosition(v3(position.x + popupUITransform.width / 2, position.y, 0));
@@ -61,6 +67,28 @@ export default class GUI_PopupManager extends GUI_PopupManagerBase {
     private _closePropBoardPopup() {
         this.popupRootNode.removeChild(this._propBoardNode);
         this.hideMask();
+    }
+
+    /**
+     * 确认对话框弹窗
+     */
+    public showConfirmDialog(message: string, onConfirm: Function, context?: any) {
+        if (!this._confirmDialogNode) {
+            this._confirmDialogNode = this.loadPrefab({ prefabPath: "GUI_Popup/Confirm_Popup" });
+            this._confirmDialogCtx = this._confirmDialogNode.getComponent(Confirm_Popup);
+        }
+        this._confirmDialogCtx.setDialogInfo(message, onConfirm, context);
+        this.pushQueue(POPUP_NAME.CONFIRM_DIALOG);
+    }
+    private _showConfirmDialog() {
+        this.showMask(true);
+        this.popupRootNode.addChild(this._confirmDialogNode);
+        // this.pushQueue(POPUP_NAME.CONFIRM_DIALOG);
+    }
+    public closeConfirmDialog() {
+        this.popupRootNode.removeChild(this._confirmDialogNode);
+        this.hideMask();
+        this.popQueue(null);
     }
 
     protected touchMask(event: EventTouch) {
@@ -80,6 +108,8 @@ export default class GUI_PopupManager extends GUI_PopupManagerBase {
     }
 
     protected onDestroy(): void {
+        this._propBoardNode = null;
+        this._propBoardCtx = null;
         GUI_PopupManager.instance = null;
     }
 }

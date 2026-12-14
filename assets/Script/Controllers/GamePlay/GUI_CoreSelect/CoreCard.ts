@@ -11,6 +11,7 @@ import { getFloatNumber } from '../../../Common/utils';
 import ItemWarCore from '../Items/Items/ItemWarCore';
 import ItemsManager from '../../../CManager/ItemsManager';
 import Item_WarCore from '../Items/WarCore/Item_WarCore';
+import OBT_AudioManager from '../../../Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('CoreCard')
@@ -39,10 +40,11 @@ export class CoreCard extends OBT_Component {
         console.log('预览核心, 当前核心品质:' + warCore.props.quality);
         let quality = warCore.props.quality || ITEM_QUALITY.LV1;
         let uiConfg: ItemInfo.CardUIConfig = ItemsManager.instance.itemCardUIConfigMap[quality];
-        let borderAssets: SpriteFrame = OBT.instance.resourceManager.getSpriteFrameAssets(`Border/${uiConfg.border}`);
-        this.view("Border").getComponent(Sprite).spriteFrame = borderAssets;
+        // let borderAssets: SpriteFrame = OBT.instance.resourceManager.getSpriteFrameAssets(`Border/${uiConfg.border}`);
+        this.view("Border").getComponent(Sprite).color = uiConfg.borderColor;
+        this.view("Container/Head/PicWrap").getComponent(Sprite).color = uiConfg.borderColor;
 
-        this.view("Background").getComponent(Sprite).color = uiConfg.background;
+        // this.view("Background").getComponent(Sprite).color = uiConfg.background;
         this.view("Container/Head/TitleWrap/CoreName").getComponent(Label).color = uiConfg.color;
 
         this.view("Container/Head/PicWrap/Pic").getComponent(Sprite).spriteFrame = warCore.getAssets();
@@ -73,6 +75,7 @@ export class CoreCard extends OBT_Component {
         }
         if (ProcessManager.instance.gameNode === GAME_NODE.CORE_SELECT) {
             WarCoreManager.instance.mountAtkWarCore(this.warCoreRef.props.code);
+            OBT_AudioManager.instance.playAudio("buy");
             this.hideNodeByPath();
         }
     }

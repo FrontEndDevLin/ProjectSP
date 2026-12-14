@@ -71,7 +71,9 @@ export default class DropItemManager extends OBT_UIManager {
     }
 
     public initRootNode() {
-        this.dropItemRootNode = this.mountEmptyNode({ nodeName: "DropItemBox", parentNode: ProcessManager.instance.unitRootNode });
+        if (!this.dropItemRootNode) {
+            this.dropItemRootNode = this.mountEmptyNode({ nodeName: "DropItemBox", parentNode: ProcessManager.instance.unitRootNode });
+        }
         this.expBlockParticleCtrl.initRootNode();
     }
 
@@ -164,11 +166,11 @@ export default class DropItemManager extends OBT_UIManager {
                 if (!expNode) {
                     expNode = this.loadPrefab({ prefabPath: "DropItem/ExpBlock", scriptName: "ExpBlock" });
                 }
-                let pic: SpriteFrame = this._expAssets[getRandomNumber(0, 2)];
-                const { width, height } = pic.rect;
-                let picSize: Size = new Size(width, height);
-                expNode.getComponent(UITransform).setContentSize(picSize);
-                expNode.getComponent(Sprite).spriteFrame = pic;
+                // let pic: SpriteFrame = this._expAssets[getRandomNumber(0, 2)];
+                // const { width, height } = pic.rect;
+                // let picSize: Size = new Size(width, height);
+                // expNode.getComponent(UITransform).setContentSize(picSize);
+                // expNode.getComponent(Sprite).spriteFrame = pic;
 
                 let expCnt = 1;
                 // 经验块大小缩放
@@ -178,7 +180,7 @@ export default class DropItemManager extends OBT_UIManager {
                 } else {
                     expNode.setScale(v3(1, 1, 0));
                 }
-                expNode.angle = getRandomNumber(0, 360);
+                // expNode.angle = getRandomNumber(0, 360);
                 let scriptComp: ExpBlock = <ExpBlock>expNode.getComponent("ExpBlock");
                 scriptComp.init(vecAry[i], expCnt);
                 expNode.setPosition(position);
@@ -247,6 +249,9 @@ export default class DropItemManager extends OBT_UIManager {
                 this._resRecovering = false;
             }
         }, 1000);
+    }
+    public resClear() {
+        this.dropItemRootNode.removeAllChildren();
     }
 
     private _preloadExpAssets() {
@@ -347,6 +352,12 @@ export default class DropItemManager extends OBT_UIManager {
     }
     public pickUpTrophyBlock() {
 
+    }
+
+    protected onDestroy(): void {
+        this.expBlockParticleCtrl.onDestory();
+        this.expBlockParticleCtrl = null;
+        DropItemManager.instance = null;
     }
 
     update(deltaTime: number) {

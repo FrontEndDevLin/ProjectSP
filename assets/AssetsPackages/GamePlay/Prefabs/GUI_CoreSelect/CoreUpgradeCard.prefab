@@ -162,9 +162,9 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 26,
-      "g": 26,
-      "b": 26,
-      "a": 200
+      "g": 27,
+      "b": 32,
+      "a": 255
     },
     "_spriteFrame": {
       "__uuid__": "7d8f9b89-4fd1-4c9f-a3ab-38ec7cded7ca@f9941",
@@ -297,13 +297,13 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 51,
+      "g": 55,
+      "b": 63,
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "05d81e39-dfbe-4df3-8860-64767ca91fc9@f9941",
+      "__uuid__": "54634168-034d-44b2-aa41-afab0bce6ac3@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 1,
@@ -601,9 +601,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 232,
+      "g": 232,
+      "b": 230,
       "a": 255
     },
     "_spriteFrame": null,
@@ -684,16 +684,16 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 58,
-      "g": 58,
-      "b": 58,
+      "r": 51,
+      "g": 55,
+      "b": 63,
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "7d8f9b89-4fd1-4c9f-a3ab-38ec7cded7ca@f9941",
+      "__uuid__": "54634168-034d-44b2-aa41-afab0bce6ac3@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
-    "_type": 0,
+    "_type": 1,
     "_fillType": 0,
     "_sizeMode": 0,
     "_fillCenter": {
@@ -877,9 +877,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 232,
+      "g": 232,
+      "b": 230,
       "a": 255
     },
     "_string": "-",
@@ -1036,9 +1036,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 153,
-      "g": 153,
-      "b": 153,
+      "r": 138,
+      "g": 141,
+      "b": 148,
       "a": 255
     },
     "_string": "核心强化",
@@ -1415,9 +1415,9 @@
     "_fontSize": 18,
     "_fontColor": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 232,
+      "g": 232,
+      "b": 230,
       "a": 255
     },
     "_maxWidth": 220,
@@ -1544,9 +1544,9 @@
     "_fontSize": 18,
     "_fontColor": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 232,
+      "g": 232,
+      "b": 230,
       "a": 255
     },
     "_maxWidth": 220,
@@ -1556,7 +1556,7 @@
     "_userDefinedFont": null,
     "_cacheMode": 0,
     "_imageAtlas": {
-      "__uuid__": "11d8844e-81f8-46b5-bc9e-95e6055efed5",
+      "__uuid__": "770c95cc-dddf-4c28-850b-a3fbd8464533",
       "__expectedType__": "cc.SpriteAtlas"
     },
     "_handleTouchEvent": true,
@@ -1676,9 +1676,9 @@
     "_fontSize": 18,
     "_fontColor": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 232,
+      "g": 232,
+      "b": 230,
       "a": 255
     },
     "_maxWidth": 220,

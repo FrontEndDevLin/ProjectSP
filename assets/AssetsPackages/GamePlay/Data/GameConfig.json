@@ -27,7 +27,7 @@
             "desc": "普通1",
             "wave_type": 1,
             "max_emy": 30,
-            "duration": 20,
+            "duration": 15,
             "duration_": 2000,
             "preload": {
                 "alert": 4,
@@ -70,8 +70,8 @@
             "desc": "普通1+普通2",
             "wave_type": 1,
             "max_emy": 25,
-            "duration": 8,
-            "duration_": 20,
+            "duration_": 4,
+            "duration": 20,
             "preload": {
                 "alert": 4,
                 "exp": 10,
@@ -186,7 +186,7 @@
             "wave_type": 1,
             "max_emy": 80,
             "duration_": 25,
-            "duration": 4,
+            "duration": 8,
             "preload": {
                 "alert": 20,
                 "exp": 20,
@@ -256,8 +256,8 @@
             "desc": "普通1+冲锋1",
             "wave_type": 1,
             "max_emy": 80,
-            "duration_": 25,
-            "duration": 250,
+            "duration": 25,
+            "duration_": 250,
             "preload": {
                 "alert": 20,
                 "exp": 20,
@@ -514,6 +514,7 @@
             "wave_type": 1,
             "max_emy": 120,
             "duration": 35,
+            "duration_": 10,
             "preload": {
                 "alert": 25,
                 "exp": 25,
@@ -522,7 +523,7 @@
                 "chest1": 2,
                 "emy": [{ "emyId": "Emy_Goblin", "count": 20 }, { "emyId": "Emy_Goblin2", "count": 50 }, { "emyId": "Emy_Werewolf", "count": 10 }, { "emyId": "Emy_Pacifist", "count": 3 }],
                 "emy_particle": 50,
-                "bullet_particle": 40,
+                "bullet_particle": 400,
                 "dmg_txt": 5
             },
             "spawn_roles": [
@@ -829,7 +830,7 @@
                 "bullet_particle": 40,
                 "dmg_txt": 10
             },
-            "spawn_roles_": [
+            "spawn_roles": [
                 {
                     "enemy_type": "Emy_Pacifist",
                     "spawn_total": 4,
@@ -875,17 +876,6 @@
                     "spawn_pattern": "random",
                     "batch_mode": "normal",
                     "start_delay": 14,
-                    "spawn_duration": 50
-                }
-            ],
-            "spawn_roles": [
-                {
-                    "enemy_type": "Emy_Mummy",
-                    "spawn_once_time": 1,
-                    "spawn_interval": 40,
-                    "spawn_pattern": "random",
-                    "batch_mode": "normal",
-                    "start_delay": 2,
                     "spawn_duration": 50
                 }
             ]
@@ -1314,6 +1304,7 @@
             "wave": 20,
             "desc": "精英2, 普通2+远程1+冲锋2",
             "wave_type": 2,
+            "final_wave": 1,
             "max_emy": 100,
             "duration": 55,
             "max_emy_elite_fight": 9,
@@ -1328,7 +1319,7 @@
                 "bullet_particle": 40,
                 "dmg_txt": 10
             },
-            "spawn_roles_": [
+            "spawn_roles": [
                 {
                     "enemy_type": "Emy_Pacifist",
                     "spawn_total": 4,
@@ -1376,7 +1367,7 @@
                     "start_delay": 2
                 }
             ],
-            "spawn_roles": [
+            "spawn_roles_": [
                 {
                     "enemy_type": "Emy_Elite02",
                     "spawn_total": 1,

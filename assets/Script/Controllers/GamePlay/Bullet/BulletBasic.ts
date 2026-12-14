@@ -78,6 +78,8 @@ export class BulletBasic extends OBT_Component {
         this.collider.off(Contact2DType.END_CONTACT, this._onEndContact, this);
         this.collider = null;
 
+        // BulletManager.instance.particleCtrl.createDieParticle(this.node.position, this.vector, this.attr.speed / 3, 2);
+
         BulletManager.instance.recoverBullet(this.attr.code, this.node);
     }
 

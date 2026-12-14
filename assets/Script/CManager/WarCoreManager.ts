@@ -12,11 +12,9 @@ import ProcessManager from './ProcessManager';
 import { getSaveCtrl } from './Class/SaveCtrl';
 import { Item_def } from '../Controllers/GamePlay/Items/Item_def';
 import ItemBase from '../Controllers/GamePlay/Items/ItemBase';
-import WeaponBase from '../Controllers/GamePlay/Weapons/WeaponBase';
+// import WeaponBase from '../Controllers/GamePlay/Weapons/WeaponBase';
 import { Weapon_def } from '../Controllers/GamePlay/Weapons/Weapon_def';
 import WeaponManager from './WeaponManager';
-import ItemWarCore from '../Controllers/GamePlay/Items/Items/ItemWarCore';
-import ItemSpecial from '../Controllers/GamePlay/Items/ItemSpecial';
 import Item_WarCore from '../Controllers/GamePlay/Items/WarCore/Item_WarCore';
 import WeaponBasic from '../Controllers/GamePlay/Weapons/WeaponBasic';
 import ItemBasic from '../Controllers/GamePlay/Items/ItemBasic';
@@ -32,7 +30,7 @@ export default class WarCoreManager extends OBT_UIManager {
     public warCoreData: WarCoreInfo.WarCoreDBData;
     public iWarCoreData: WarCoreInfo.I_WarCoreDBData;
 
-    public warCore: ItemWarCore = null;
+    // public warCore: ItemWarCore = null;
     public warCoreItem: ItemBase = null;
     public warCoreWeapon: WeaponBasic = null;
 
@@ -100,6 +98,9 @@ export default class WarCoreManager extends OBT_UIManager {
     }
 
     public setWarCoreRootNode(node: Node) {
+        if (this.warCoreRootNode) {
+            return;
+        }
         this.warCoreRootNode = node;
         // this.globalWarCoreRootNode = this.mountEmptyNode({ nodeName: "WarCoreBox", parentNode: ProcessManager.instance.unitRootNode });
     }
@@ -156,7 +157,7 @@ export default class WarCoreManager extends OBT_UIManager {
                 this.iWarCore.weaponCtx.updatePanel();
             }
 
-            // OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.ATK_CORE_CHANGE);
+            OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.ATK_CORE_CHANGE);
             // this.showPrefab({ prefabPath: `WarCore/${warCoreData.code}`, parentNode: this.warCoreRootNode, scriptName: warCoreData.code });
         }
     }
@@ -174,32 +175,9 @@ export default class WarCoreManager extends OBT_UIManager {
         for (let i = 0; i < upgradeSlot.length; i++) {
             let packCode: string = upgradeSlot[i];
             if (packCode) {
+                this.iWarCore.upgradeQuality();
                 this.setUpgradePack(packCode);
             }
-        }
-    }
-
-    /**
-     * 读取存档时使用
-     */
-    public initAtkWarCore(warCoreCode: string, upgradeSlot: string[]) {
-        this._setWarCore(warCoreCode);
-
-        let save = getSaveCtrl().save;
-        if (save.unlock_war_core) {
-            this.unlockWarCore = true;
-        }
-        this._initWarCoreLevel(save.chr_slot.core_level, save.chr_slot.core_exp);
-
-        for (let i = 0; i < upgradeSlot.length; i++) {
-            let packCode: string = upgradeSlot[i];
-            if (packCode) {
-                this.mountUpgradePack(packCode);
-            }
-            // let upgradeItem: ItemBasic = this.getUpgradePackCtxByCode(upgradeSlot[i]);
-            // if (upgradeItem) {
-            //     this.upgradeBackpack.push(upgradeItem);
-            // }
         }
     }
 
@@ -209,9 +187,9 @@ export default class WarCoreManager extends OBT_UIManager {
             console.log('当前已有挂载攻击核心，需要先卸载');
             this.unmountAtkWarCore();
         }
+        this.unlockWarCore = true;
         this._setWarCore(warCoreCode);
         ItemsManager.instance.expendTrophy();
-        this.unlockWarCore = true;
         OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.CORE_SELECT_FINISH);
     }
     // 卸载当前核心，卸载时，如当前核心有增益类buff，角色属性等值减去所有增益属性
@@ -254,11 +232,11 @@ export default class WarCoreManager extends OBT_UIManager {
         return list;
     }
 
-    public getWarCoreCtxById(warCoreId: string): ItemWarCore {
-        let warCoreData: WarCoreInfo.WarCore = this.warCoreData.atk_war_core_def[warCoreId];
-        let warScriptName: string = warCoreData.type === ItemInfo.Type.NORMAL ? "Item_WarCore" : "Item_" + warCoreData.id;
-        return new Item_def[warScriptName](warCoreData);
-    }
+    // public getWarCoreCtxById(warCoreId: string): ItemWarCore {
+    //     let warCoreData: WarCoreInfo.WarCore = this.warCoreData.atk_war_core_def[warCoreId];
+    //     let warScriptName: string = warCoreData.type === ItemInfo.Type.NORMAL ? "Item_WarCore" : "Item_" + warCoreData.id;
+    //     return new Item_def[warScriptName](warCoreData);
+    // }
 
     public getIWarCoreCtxById(warCoreCode: string): Item_WarCore {
         let warCoreData: WarCoreInfo.I_WarCoreAttr = this.iWarCoreData.war_core_def[warCoreCode];
@@ -304,11 +282,11 @@ export default class WarCoreManager extends OBT_UIManager {
     }
 
     private _initWarCoreLevel(lev?: number, expCur?: number) {
-        this.coreLevel = lev || getSaveCtrl().save.chr_slot.core_level;
-        if (this.coreLevel >= MAX_WAR_CORE_LEVEL) {
-            return;
-        }
-        this.expTotal = this.expList[this.coreLevel]
+        // this.coreLevel = lev || getSaveCtrl().save.chr_slot.core_level;
+        // if (this.coreLevel >= MAX_WAR_CORE_LEVEL) {
+        //     return;
+        // }
+        this.expTotal = this.expList[lev - 1 < 0 ? 0 : lev - 1];
         this.expCurrent = expCur || 0;
     }
 
@@ -316,14 +294,14 @@ export default class WarCoreManager extends OBT_UIManager {
         if (!this.unlockWarCore) {
             return;
         }
-        if (this._hasUpgrade) {
-            return;
-        }
+        // if (this._hasUpgrade) {
+        //     return;
+        // }
         this.addWarCoreExp();
     }
 
     protected addWarCoreExp(n?: number) {
-        if (this.coreLevel >= MAX_WAR_CORE_LEVEL) {
+        if (this.iWarCore.props.quality >= MAX_WAR_CORE_LEVEL) {
             return;
         }
         let needEff: boolean = true;
@@ -353,15 +331,25 @@ export default class WarCoreManager extends OBT_UIManager {
     }
 
     private _upgradeWarCore() {
-        this.coreLevel++;
-        this._hasUpgrade = true;
-        if (this.coreLevel < MAX_WAR_CORE_LEVEL) {
+        /**
+         * 升级核心后核心品质升级
+         * 同时需要修正核心数值
+         * 
+         * TODO: 经验满了直接升级，而不是等待选完升级包再升级
+         */
+        this.iWarCore.upgradeQuality();
+
+        // this.coreLevel++;
+        // this._hasUpgrade = true;
+        let coreLev: number = this.iWarCore.props.quality;
+        if (coreLev < MAX_WAR_CORE_LEVEL) {
             // this._levelUpCnt++;
             let overflowExp: number = this.expCurrent - this.expTotal;
             this.expCurrent = overflowExp;
-            this.expTotal = this.expList[this.coreLevel];
+            this.expTotal = this.expList[coreLev];
         }
-        OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.CORE_UPGRADE, this.coreLevel);
+        
+        OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.CORE_UPGRADE, coreLev);
     }
 
     protected setUpgradePack(packId): ItemBasic {
@@ -380,8 +368,10 @@ export default class WarCoreManager extends OBT_UIManager {
             /**
              * 升级核心后核心品质升级
              * 同时需要修正核心数值
+             * 
+             * TODO: 经验满了直接升级，而不是等待选完升级包再升级
              */
-            this.iWarCore.upgradeQuality();
+            // this.iWarCore.upgradeQuality();
         }
         return upgradePack;
     }
@@ -401,7 +391,7 @@ export default class WarCoreManager extends OBT_UIManager {
         }
         this.preCheckUpgradePackList = [];
 
-        this.finishLevelUp();
+        // this.finishLevelUp();
         // 挂载完后通知
         ItemsManager.instance.expendTrophy();
         OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.CORE_UPGRADE_FINISH);
@@ -434,8 +424,13 @@ export default class WarCoreManager extends OBT_UIManager {
         return this.getUpgradePackInfo(this.currentPreviewPackId);
     }
 
+    public getUpgradeSlot(): string[] {
+        return [...this.upgradeSlot];
+    }
+
     protected onDestroy(): void {
-        // OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.PROP_UPDATE, this.updateRealAtkWarCore, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.PICK_UP_TROPHY, this.onPickupTrophy, this);
+        WarCoreManager.instance = null;
     }
 
     update(deltaTime: number) {

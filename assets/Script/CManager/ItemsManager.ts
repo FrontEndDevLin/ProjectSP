@@ -7,7 +7,6 @@ import ProcessManager from "./ProcessManager";
 import OBT from "../OBT";
 import CHRManager from "./CHRManager";
 import { Item_def } from "../Controllers/GamePlay/Items/Item_def";
-import ItemSpecial from "../Controllers/GamePlay/Items/ItemSpecial";
 import WarCoreManager from "./WarCoreManager";
 import RateConfigManager from "./RateConfigManager";
 import ItemBasic from "../Controllers/GamePlay/Items/ItemBasic";
@@ -44,6 +43,9 @@ export default class ItemsManager extends OBT_UIManager {
     private _refreshTime: number = 0;
     // 下次刷新的费用
     private _nextRefreshCost: number = 0;
+
+    private _saveStoreCodeList: string[] = [];
+    private _storeLockItemCodeList: string[] = [];
     public storeItemList: ItemBasic[] = [];
 
     // 当前背包道具
@@ -79,6 +81,17 @@ export default class ItemsManager extends OBT_UIManager {
         return this.backpack.filter((item: ItemBasic) => item.props.global === ItemInfo.Global.ITEM);
     }
 
+    public getBackpackCodeList(): string[] {
+        let backpack: ItemBasic[] = this.getBackpack();
+        let codeList: string[] = [];
+        backpack.forEach((item: ItemBasic) => {
+            for (let i = 0; i < item.count; i++) {
+                codeList.push(item.props.code);
+            }
+        })
+        return codeList;
+    }
+
     // 实时事件触发道具效果
     public onRealTimeEvent(eventName: string, params?: any) {
         this.backpack.forEach((item: ItemBasic) => {
@@ -93,6 +106,9 @@ export default class ItemsManager extends OBT_UIManager {
 
         const { item_def } = this.itemData;
 
+        console.log('道具个数: ', Object.keys(item_def).length);
+        let names = [];
+
         for (let itemCode in item_def) {
             let item: ItemInfo.I_Item = item_def[itemCode];
             this._groupMap[item.group].push(itemCode);
@@ -105,7 +121,14 @@ export default class ItemsManager extends OBT_UIManager {
                 let quality: ITEM_QUALITY = item.quality;
                 this.storeItemPool[quality].push(itemCode)
             }
+
+            if (itemCode.indexOf("Item") == -1) {
+                names.push(item.name);
+            }
         }
+
+        console.log('有名道具个数: ', names.length);
+        console.log(names);
     }
 
     /**
@@ -117,10 +140,13 @@ export default class ItemsManager extends OBT_UIManager {
         
         itemIdList.forEach((itemCode: string) => {
             let item: ItemInfo.I_Item = item_def[itemCode];
-            let quality: ITEM_QUALITY = item.quality || ITEM_QUALITY.LV1;
-            if (this.storeItemPool[quality].indexOf(itemCode) === -1) {
-                if (item.global === ItemInfo.Global.ITEM) {
-                    this.storeItemPool[quality].push(itemCode);
+            console.log(item);
+            if (item) {
+                let quality: ITEM_QUALITY = item.quality || ITEM_QUALITY.LV1;
+                if (this.storeItemPool[quality].indexOf(itemCode) === -1) {
+                    if (item.global === ItemInfo.Global.ITEM) {
+                        this.storeItemPool[quality].push(itemCode);
+                    }
                 }
             }
         })
@@ -169,9 +195,9 @@ export default class ItemsManager extends OBT_UIManager {
             if (randomItem) {
                 ignoreList.push(randomItem.code);
                 let storeItem: ItemInfo.I_Item = copyObject(randomItem);
-                let scriptName: string = storeItem.type === ItemInfo.Type.NORMAL ? "Item_Basic" : storeItem.code;
+                let scriptName: string = storeItem.type === ItemInfo.Type.NORMAL ? "Item_Basic" : "Item_" + storeItem.code;
                 if (Item_def[scriptName]) {
-                    let itemCtx = new Item_def[scriptName]()
+                    let itemCtx: ItemBasic = new Item_def[scriptName]()
                     itemCtx.init(storeItem);
                     items.push(itemCtx);
                 }
@@ -180,8 +206,15 @@ export default class ItemsManager extends OBT_UIManager {
             }
         }
         this.storeItemList = items;
+        console.log(this.storeItemList);
         OBT.instance.eventCenter.emit(GamePlayEvent.STORE.STORE_ITEM_LIST_UPDATE);
         return true;
+    }
+    public getStoreItemCodeList() {
+        return this.storeItemList.map(item => item.props.code);
+    }
+    public getStoreLockItemCodeList() {
+        return this.storeItemList.filter(item => item.lock === true).map(item => item.props.code);
     }
 
     // 获取一个符合当前阶段的道具，刷新商店用
@@ -293,6 +326,27 @@ export default class ItemsManager extends OBT_UIManager {
 
     // 刷新商店
     public refreshStoreList(autoRefresh?: boolean): boolean {
+        // 如果首次刷新, 有存档数据时直接读取存档
+        if (this._saveStoreCodeList.length) {
+            this.storeItemList = [];
+            for (let code of this._saveStoreCodeList) {
+                let item: ItemInfo.I_Item = this.getItemById(code);
+                let storeItem: ItemInfo.I_Item = copyObject(item);
+                let scriptName: string = storeItem.type === ItemInfo.Type.NORMAL ? "Item_Basic" : "Item_" + storeItem.code;
+                if (Item_def[scriptName]) {
+                    let itemCtx: ItemBasic = new Item_def[scriptName]()
+                    itemCtx.init(storeItem);
+                    itemCtx.lock = this._storeLockItemCodeList.indexOf(code) !== -1;
+                    this.storeItemList.push(itemCtx);
+                }
+            }
+            OBT.instance.eventCenter.emit(GamePlayEvent.STORE.STORE_ITEM_LIST_UPDATE);
+            this._saveStoreCodeList = [];
+            this._storeLockItemCodeList = [];
+            this._setNextRefreshCost();
+            return true;
+        }
+
         if (this._getLockStoreItem().length >= STORE_ITEM_COUNT) {
             // console.log('锁定数量上限');
             return false;
@@ -317,6 +371,7 @@ export default class ItemsManager extends OBT_UIManager {
         // _loadStoreList只做刷新商店
         this._loadStoreList();
         this._setNextRefreshCost();
+        return true;
     }
 
     // 存档加载
@@ -326,6 +381,9 @@ export default class ItemsManager extends OBT_UIManager {
             this.obtainItem(code, false);
         }
         OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.BACKPACK_INIT);
+
+        let storeList = save.store_list;
+        this._saveStoreCodeList = storeList;
     }
 
     // 获得道具
@@ -355,7 +413,7 @@ export default class ItemsManager extends OBT_UIManager {
 
     public getItemCtxById(id): ItemBasic {
         let item: ItemInfo.I_Item = this.getItemById(id);
-        let scriptName: string = item.type === ItemInfo.Type.NORMAL ? "Item_Basic" : "Item_Normal" + item.code;
+        let scriptName: string = item.type === ItemInfo.Type.NORMAL ? "Item_Basic" : "Item_" + item.code;
         let itemCtx: ItemBasic = new Item_def[scriptName]();
         itemCtx.init(item);
         return itemCtx;
@@ -363,11 +421,11 @@ export default class ItemsManager extends OBT_UIManager {
 
     // 购买道具
     public buyItem(code: string): boolean {
-        let storeItem: ItemBasic = this.storeItemList.find((item: ItemBasic) => item.props.code === code);
-        if (!storeItem) {
+        let storeItemIndex: number = this.storeItemList.findIndex((item: ItemBasic) => item.props.code === code);
+        if (storeItemIndex === -1) {
             return false;
         }
-
+        let storeItem: ItemBasic = this.storeItemList[storeItemIndex];
         let price: number = storeItem.real_price;
         let nowCurrency: number = CHRManager.instance.currencyCtrl.getCurrency();
         if (nowCurrency < price) {
@@ -376,6 +434,7 @@ export default class ItemsManager extends OBT_UIManager {
         }
 
         this.obtainItem(code);
+        this.storeItemList.splice(storeItemIndex, 1);
         // 扣除元件
         CHRManager.instance.currencyCtrl.addCurrency(-price);
         return true;
@@ -487,6 +546,8 @@ export default class ItemsManager extends OBT_UIManager {
     protected onDestroy(): void {
         console.log('销毁道具管理ing')
 
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.PICK_UP_TROPHY, this._pickUpTrophy, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.CORE_UPGRADE, this.coreLevelUp, this);
         ItemsManager.instance = null;
     }
 }

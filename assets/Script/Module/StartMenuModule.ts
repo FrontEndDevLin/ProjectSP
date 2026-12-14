@@ -7,6 +7,11 @@ export class StartMenuModule extends OBT_Module {
     public async enter(): Promise<void> {
         // this.resourceManager
         console.log('这里做预制体的显示')
-        OBT.instance.uiManager.showPrefab({ prefabPath: 'GUI_StartMenu', parentNode: this.rootNode })
+        OBT.instance.uiManager.showPrefab({ prefabPath: 'GUI_StartMenu', parentNode: this.rootNode });
+        // this.mountManagers();
+    }
+
+    public mountManagers() {
+        // this.addCustomManager(DBManager);
     }
 }

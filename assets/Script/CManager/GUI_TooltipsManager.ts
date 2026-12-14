@@ -1,4 +1,4 @@
-import { EventTouch, find, Node, tween, UIOpacity, UITransform, v3, Vec3 } from "cc";
+import { Director, EventTouch, find, Layout, Node, tween, UIOpacity, UITransform, v3, Vec3 } from "cc";
 import OBT_UIManager from "../Manager/OBT_UIManager";
 import ProcessManager from "./ProcessManager";
 import { PropIntro_Tooltips } from "../Controllers/GamePlay/GUI_Tooltips/PropIntro_Tooltips";
@@ -88,11 +88,18 @@ export default class GUI_TooltipsManager extends GUI_PopupManagerBase {
         let position: Vec3 = transportWorldPosition(node.worldPosition);
         let targetUITransform: UITransform = node.getComponent(UITransform);
         let popupUITransform: UITransform = this._propIntroNode.getComponent(UITransform);
-        this._propIntroNode.setPosition(v3(position.x + targetUITransform.width / 2 + popupUITransform.width / 2 + 20, position.y + targetUITransform.height / 2 - popupUITransform.height / 2, position.z));
+        // position.y + targetUITransform.height / 2 - popupUITransform.height / 2
+        this._propIntroNode.setPosition(v3(position.x + targetUITransform.width / 2 + popupUITransform.width / 2 + 20, position.y, position.z));
         
         let item: CHRInfo.Prop = CHRManager.instance.propCtx.getPropInfo(propKey);
         this._propIntroCtx.updateView(item);
         this.popupRootNode.addChild(this._propIntroNode);
+
+        // 暂停后会停止Layout组件的更新，需要手动更新, 避免文本重叠
+        if (Director.instance.isPaused()) {
+            this._propIntroNode.getChildByPath("Container/Content").getComponent(Layout).updateLayout();
+            this._propIntroNode.getChildByName("Container").getComponent(Layout).updateLayout();
+        }
     }
     private _closePropIntroTooltips(event: EventTouch) {
         event.preventSwallow = true;
@@ -120,6 +127,11 @@ export default class GUI_TooltipsManager extends GUI_PopupManagerBase {
 
         this.showMask();
         this.popupRootNode.addChild(this._atkCoreDetailNode);
+
+        if (Director.instance.isPaused()) {
+            this._atkCoreDetailNode.getChildByPath("CoreCard/Container/Content").getComponent(Layout).updateLayout();
+            this._atkCoreDetailNode.getChildByPath("CoreCard/Container").getComponent(Layout).updateLayout();
+        }
     }
     private _closeAtkCoreTooltips(event: EventTouch) {
         event.preventSwallow = true;
@@ -147,6 +159,11 @@ export default class GUI_TooltipsManager extends GUI_PopupManagerBase {
 
         this.showMask();
         this.popupRootNode.addChild(this._upgradePackDetailNode);
+
+        if (Director.instance.isPaused()) {
+            this._upgradePackDetailNode.getChildByPath("CoreUpgradeCard/Container/Content").getComponent(Layout).updateLayout();
+            this._upgradePackDetailNode.getChildByPath("CoreUpgradeCard/Container").getComponent(Layout).updateLayout();
+        }
     }
     private _closeUpgradePackTooltips(event: EventTouch) {
         event.preventSwallow = true;
@@ -174,6 +191,11 @@ export default class GUI_TooltipsManager extends GUI_PopupManagerBase {
 
         this._itemPreviewCtx.updateItemPreview(itemKey);
         this.popupRootNode.addChild(this._itemPreviewNode);
+
+        if (Director.instance.isPaused()) {
+            this._itemPreviewNode.getChildByPath("ItemCard/Container/Content").getComponent(Layout).updateLayout();
+            this._itemPreviewNode.getChildByPath("ItemCard/Container").getComponent(Layout).updateLayout();
+        }
     }
     private _closeItemTooltips(event: EventTouch) {
         event.preventSwallow = true;

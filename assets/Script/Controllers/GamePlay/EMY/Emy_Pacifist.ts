@@ -11,5 +11,7 @@ export class Emy_Pacifist extends EmyBasic1 {
     protected moveBehavior1: string = "";
 
     protected weapon1: string = "";
+
+    protected effectName: string = "EmyEffect_Pacifist";
 }
 

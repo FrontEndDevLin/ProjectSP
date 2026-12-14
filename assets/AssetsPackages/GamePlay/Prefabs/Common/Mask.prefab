@@ -107,9 +107,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 61,
-      "g": 61,
-      "b": 61,
+      "r": 14,
+      "g": 16,
+      "b": 20,
       "a": 255
     },
     "_spriteFrame": {
@@ -147,12 +147,12 @@
     "__prefab": {
       "__id__": 7
     },
-    "_opacity": 150,
+    "_opacity": 255,
     "_id": ""
   },
   {
     "__type__": "cc.CompPrefabInfo",
-    "fileId": "caTcerfxBJEJdmWL8JFPDW"
+    "fileId": "885YXbsLVGtLcGDfG7ELlq"
   },
   {
     "__type__": "cc.PrefabInfo",
@@ -163,6 +163,7 @@
       "__id__": 0
     },
     "fileId": "58ZY6c76hAlqq+iBVLvzN5",
+    "instance": null,
     "targetOverrides": null
   }
 ]

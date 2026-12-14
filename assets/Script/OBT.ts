@@ -13,23 +13,29 @@
  * 初始化优先级: 资源管理 -> 事件中心 -> 模块管理
  */
 
-import { _decorator, Component, EPhysics2DDrawFlags, find, instantiate, Node, PhysicsSystem2D, Prefab, UI } from 'cc';
+import { _decorator, Component, EPhysics2DDrawFlags, find, Node } from 'cc';
 import OBT_EventCenterManager from './Manager/OBT_EventCenterManager';
 import OBT_ResourceManager from './Manager/OBT_ResourceManager';
 import OBT_ModuleManager, { MODULE_TYPE } from './Manager/OBT_ModuleManager';
 import OBT_UIManager from './Manager/OBT_UIManager';
+import { LoadingProgress } from './LoadingProgress';
+import DBManager from './CManager/DBManager';
+import OBT_AudioManager from './Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('OBT')
 export default class OBT extends Component {
     static instance: OBT;
 
+    public rootNodeName: string = "OBT";
+    public rootNode: Node;
+
     public eventCenter: OBT_EventCenterManager;
     public resourceManager: OBT_ResourceManager;
     public moduleManager: OBT_ModuleManager;
     public uiManager: OBT_UIManager;
 
-    protected onLoad(): void {
+    protected async onLoad(): Promise<void> {
         // PhysicsSystem2D.instance.debugDrawFlags = EPhysics2DDrawFlags.Shape;
         OBT.instance = this
         this.resourceManager = new OBT_ResourceManager();
@@ -38,8 +44,28 @@ export default class OBT extends Component {
         this.uiManager = new OBT_UIManager();
         this.eventCenter = new OBT_EventCenterManager();
         this.moduleManager = new OBT_ModuleManager();
+        this._createRootNode();
+        // 将DBManager提升为全局管理器
+        this.addCustomManager(DBManager);
+
+        this.node.getChildByName("LoadingProgress").addComponent(LoadingProgress);
+
+        await this.resourceManager.loadCommonBundle();
+        this.addCustomManager(OBT_AudioManager);
 
         this.moduleManager.enterModule(MODULE_TYPE.START_MENU);
+        // this.printStructure();
+    }
+
+    // 创建共享的根目录, 切换场景不会销毁
+    private _createRootNode() {
+        let rootNode: Node = OBT.instance.uiManager.mountEmptyNode({ nodeName: this.rootNodeName })
+        OBT.instance.uiManager.mountEmptyNode({ nodeName: `${this.rootNodeName}_Manager`, parentNode: rootNode });
+        this.rootNode = rootNode;
+    }
+    public addCustomManager(manager) {
+        let managerNode: Node = this.rootNode.getChildByName(`${this.rootNodeName}_Manager`);
+        managerNode.addComponent(manager);
     }
 
     public printStructure(): void {

@@ -155,6 +155,15 @@ export class Compass extends OBT_Component {
 
     protected onDestroy(): void {
         OBT.instance.eventCenter.emit(GamePlayEvent.COMPASS.TOUCH_END);
+
+        this.node.off(Node.EventType.TOUCH_START, this._touchStart);
+        this.node.off(Node.EventType.TOUCH_END, this._touchEnd);
+        this.node.off(Node.EventType.TOUCH_MOVE, this._touchMove);
+
+        input.off(Input.EventType.KEY_DOWN, this._keyDown, this);
+        input.off(Input.EventType.KEY_UP, this._keyUp, this);
+
+        Compass.instance = null;
     }
 
     update(deltaTime: number) {

@@ -12,7 +12,9 @@ export enum GAME_NODE {
     LEVEL_UP, // 升级中
     PASS_LEVEL_UP, // 升级结束
     PREPARE, // 备战中
-    PASS_PREPARE // 备战结束
+    PASS_PREPARE, // 备战结束
+    GAME_OVER, // 游戏结束
+    VICTORY // 游戏胜利
 }
 
 export enum Camp {
@@ -23,6 +25,16 @@ export enum Camp {
 export namespace Common {
     export interface SimpleObj {
         [str: string]: number | number
+    }
+}
+
+export namespace GraphicsInfo {
+    export interface GraphicsConfig {
+        size: number
+    }
+
+    export interface GraphicsConfigMap {
+        [str: string]: GraphicsConfig
     }
 }
 
@@ -40,6 +52,9 @@ export namespace GamePlayEvent {
         TIME_REDUCE,
         FIGHT_PASS,
         GAME_OVER,
+        PAUSE,
+        // 精英敌人清除
+        ELITE_ENEMY_CLEAN_OFF,
         CORE_SELECT_TIME_INIT,
         CORE_SELECT_DEAD_TIME,
         CORE_SELECT_TIME_REDUCE,
@@ -146,6 +161,8 @@ export interface SaveDoc {
     // 和CHRProp.Prop一样
     chr_prop: CHRInfo.PropValMap,
     chr_slot: CHRInfo.CHRSlot,
+    store_list: string[],
+    store_lock_list: string[],
     backpack: string[]
 }
 
@@ -212,6 +229,7 @@ export namespace GameConfigInfo {
     export interface WaveRole {
         wave: number,
         wave_type: WAVE_TYPE,
+        final_wave?: number,
         duration: number,
         max_emy: number,
         max_emy_elite_fight: number,
@@ -366,6 +384,8 @@ export namespace CHRInfo {
         atk_core: string,
         upgrade_slot: string[],
         level: number,
+        currency: number,
+        storage: number,
         core_level: number,
         core_exp: number
     }
@@ -524,6 +544,7 @@ export namespace ItemInfo {
 
     export interface CardUIConfig {
         border: string,
+        borderColor: Color,
         color: Color,
         background: Color,
         darkBackground: Color
@@ -895,7 +916,7 @@ export const FLASH_TIME: number = 0.06;
 // 生成敌人与角色的最小距离
 export const SAFE_DISTANCE: number = 160;
 
-export const MAX_WAR_CORE_LEVEL: number = 3;
+export const MAX_WAR_CORE_LEVEL: number = 4;
 
 // 击退时间
 export const REPEL_TIME: number = 0.1;
@@ -915,25 +936,32 @@ export enum ITEM_QUALITY {
 export const ItemCardUIConfigMap: ItemInfo.CardUIConfigMap = {
     [ITEM_QUALITY.LV1]: {
         border: "border-lv1",
-        color: new Color(255, 255, 255),
+        borderColor: new Color(74, 157, 143),
+        // borderColor: new Color(51, 55, 63),
+        color: new Color(74, 157, 143),
         background: new Color(26, 26, 26, 200),
         darkBackground: new Color(58, 58, 58)
     },
     [ITEM_QUALITY.LV2]: {
         border: "border-lv2",
-        color: new Color(87, 184, 247),
+        borderColor: new Color(63, 138, 216),
+        color: new Color(106, 168, 236),
+        // borderColor: new Color(79, 195, 247),
+        // color: new Color(79, 195, 247),
         background: new Color(20, 35, 42, 200),
         darkBackground: new Color(59, 84, 100)
     },
     [ITEM_QUALITY.LV3]: {
         border: "border-lv3",
-        color: new Color(149, 117, 205),
+        borderColor: new Color(139, 92, 246),
+        color: new Color(167, 139, 250),
         background: new Color(20, 14, 30, 200),
         darkBackground: new Color(75, 67, 89)
     },
     [ITEM_QUALITY.LV4]: {
         border: "border-lv4",
-        color: new Color(255, 213, 79),
+        borderColor: new Color(230, 180, 34),
+        color: new Color(230, 180, 34),
         background: new Color(35, 30, 15, 200),
         darkBackground: new Color(102, 91, 57)
     }
@@ -941,6 +969,7 @@ export const ItemCardUIConfigMap: ItemInfo.CardUIConfigMap = {
 
 export const COLOR = {
   NORMAL: "#F5F5F5",
-  SUCCESS: "#67C23A",
+//   SUCCESS: "#67C23A",
+  SUCCESS: "#4a9d8f",
   DANGER: "#F56C6C"
 }

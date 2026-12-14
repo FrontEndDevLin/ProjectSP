@@ -47,7 +47,8 @@
     "script": "Emy_Goblin2",
     "spd": 120,
     "exp_drop_rate": 1,
-    "trophy_drop_rate": 0.9,
+    "trophy_drop_rate_": 0.02,
+    "trophy_drop_rate": 0.3,
     "exp_cnt": 1,
     "hp": 2,
     "hp_": 200
@@ -157,6 +158,6 @@
     "exp_drop_rate": 1,
     "trophy_drop_rate": 1,
     "exp_cnt": 8,
-    "hp": 30
+    "hp": 120
   }
 }

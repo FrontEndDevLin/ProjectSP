@@ -44,7 +44,9 @@ export class EmyElite extends EmyBasic1 {
         }
     }
     protected onRunAway(): void {
-        this.hpBarNode.active = false;
+        if (this.showHpBar) {
+            this.hpBarNode.active = false;
+        }
     }
 
     private _changePhase() {

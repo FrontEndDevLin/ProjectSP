@@ -1,10 +1,10 @@
 {
     "desc": "存储初始化存档数据",
     "difficulty": "Easy",
-    "wave": 4,
+    "wave": 1,
     "status": 1,
-    "unlock_war_core_": false,
-    "unlock_war_core": true,
+    "unlock_war_core": false,
+    "unlock_war_core_": true,
     "chr_prop": {
         "desc": "这里存角色的面板数据",
         "hp": 10,
@@ -20,20 +20,30 @@
         "spd": 0,
         "avd": 0,
         "luck": 0,
+        "harvest": 0,
+        "harvest_ratio": 5,
+        "auto_pick_rate": 0,
         "exp_eff": 0,
         "pen_dmg": 0,
         "pick_range": 0,
         "trophy_to_chest": 0,
-        "item_price": -25
+        "item_price": 0,
+        "pick_rec_hp_rate": 0
     },
     "chr_slot": {
-        "level": 1,
-        "atk_core_": "BaseWarCore",
-        "atk_core": "DroneWarCore",
-        "upgrade_slot": ["MoreDrone", "FreeDrone"],
-        "upgrade_slot_": [],
-        "core_level": 0,
+        "level": 0,
+        "currency": 2000,
+        "storage": 0,
+        "atk_core__": "ScatterWarCore",
+        "atk_core": "BaseWarCore",
+        "atk_core_": "DroneWarCore",
+        "upgrade_slot__": ["MoreDrone", "FreeDrone"],
+        "upgrade_slot": [],
+        "upgrade_slot_": ["Fission", "Penetrate", "Mirror"],
+        "core_level": 1,
         "core_exp": 0
     },
-    "backpack": ["Item30", "Item5", "Item5"]
+    "store_list": [],
+    "store_lock_list": [],
+    "backpack": []
 }

@@ -1,4 +1,4 @@
-import { _decorator, SpriteComponent, Node, Animation, Color } from "cc";
+import { _decorator, SpriteComponent, Node, Animation, Color, Sprite } from "cc";
 import { EmyBasic1 } from "../../EMY/EmyBasic1";
 import { FLASH_TIME } from "../../../../Common/Namespace";
 import OBT_Component from "db://assets/Script/OBT_Component";
@@ -24,15 +24,16 @@ export class EmyEffect extends OBT_Component {
 
     protected flashing: boolean = false;
     protected flashTime: number = FLASH_TIME;
-    protected FLASH_COLOR: Color = new Color(0, 255, 255);
-    protected NORMAL_COLOR: Color = new Color(255, 255, 255);
+    protected FLASH_COLOR: Color = new Color(255, 255, 255);
+    protected NORMAL_COLOR: Color[] = [];
 
     public bodyAnimation: Animation;
 
     protected spriteNodePaths: string[] = ["PIC"];
     // spNodes节点下的图形组件spComps和动画组件aniComps, 三者一起初始化
     protected spriteNodes: Node[] = [];
-    protected spriteComps: SpriteComponent[] = [];
+    protected flashSpriteNodePaths: string[] = [];
+    protected flashSpriteComps: SpriteComponent[] = [];
     protected animationComps: Animation[] = [];
 
     protected animationEventMap: AnimationEvnetMap = {};
@@ -49,11 +50,30 @@ export class EmyEffect extends OBT_Component {
             return;
         }
         this.bodyAnimation = this.node.getComponent(Animation);
+
+        this.updateAnimationSprite();
+        this.updateFlashSprite();
+    }
+
+    protected updateAnimationSprite() {
+        this.animationComps = [];
         this.spriteNodePaths.forEach((path: string, i: number) => {
             let spNode: Node = this.view(path);
             this.spriteNodes.push(spNode);
-            this.spriteComps[i] = spNode.getComponent(SpriteComponent);
-            this.animationComps[i] = spNode.getComponent(Animation);
+            let aniComp: Animation = spNode.getComponent(Animation);
+            if (aniComp) {
+                this.animationComps[path] = aniComp;
+            }
+        })
+    }
+    protected updateFlashSprite() {
+        this.flashSpriteComps = [];
+        this.flashSpriteNodePaths.forEach((path: string) => {
+            let spNode: Node = this.view(path);
+            // console.log(path)
+            this.flashSpriteComps.push(spNode.getComponent(SpriteComponent));
+            let normalColor: Color = spNode.getComponent(Sprite).color;
+            this.NORMAL_COLOR.push(new Color(normalColor));
         })
     }
 
@@ -80,13 +100,13 @@ export class EmyEffect extends OBT_Component {
 
     // 闪烁图形, 可以重写
     protected flashSprite() {
-        this.spriteComps.forEach((spComp: SpriteComponent) => {
+        this.flashSpriteComps.forEach((spComp: SpriteComponent) => {
             spComp.color = this.FLASH_COLOR;
         })
     }
     protected offFlashSprite() {
-        this.spriteComps.forEach((spComp: SpriteComponent) => {
-            spComp.color = this.NORMAL_COLOR;
+        this.flashSpriteComps.forEach((spComp: SpriteComponent, i: number) => {
+            spComp.color = this.NORMAL_COLOR[i];
         })
     }
 

@@ -7,6 +7,7 @@ import OBT from '../../../OBT';
 import ItemsManager from '../../../CManager/ItemsManager';
 import ItemBase from '../Items/ItemBase';
 import ItemBasic from '../Items/ItemBasic';
+import OBT_AudioManager from '../../../Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('StoreItem')
@@ -37,20 +38,27 @@ export class StoreItem extends OBT_Component {
         let buyRes: boolean = ItemsManager.instance.buyItem(this._item.props.code);
         if (buyRes) {
             this.hideNodeByPath();
+            OBT_AudioManager.instance.playAudio("buy");
+        } else {
+            OBT_AudioManager.instance.playAudio("unable");
         }
     }
 
     private _toggleLock() {
+        OBT_AudioManager.instance.playAudio("lock");
         ItemsManager.instance.toggleLockStoreItem(this._item.props.code);
         this._changeLockBtn();
     }
 
     private _changeLockBtn() {
-        let color = new Color(58, 58, 58);
+        let bgColor = new Color(51, 55, 63);
+        let iconColor = new Color(232, 232, 230);
         if (this._item.lock) {
-            color = new Color(244, 164, 96);
+            bgColor = new Color(232, 232, 230);
+            iconColor = new Color(51, 55, 63);
         }
-        this.view("ItemCard/Container/OperBar/LockBtn").getComponent(Sprite).color = color;
+        this.view("ItemCard/Container/OperBar/LockBtn").getComponent(Sprite).color = bgColor;
+        this.view("ItemCard/Container/OperBar/LockBtn/Sprite").getComponent(Sprite).color = iconColor;
     }
 
     protected onDestroy(): void {

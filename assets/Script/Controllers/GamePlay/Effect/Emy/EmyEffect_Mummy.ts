@@ -6,11 +6,12 @@ const { ccclass, property } = _decorator;
 
 @ccclass('EmyEffect_Mummy')
 export class EmyEffect_Mummy extends EmyEffect {
-    protected spriteNodePaths: string[] = ["Bone/bone1", "Bone/bone2"];
+    protected spriteNodePaths: string[] = ["PIC", "Bone/bone1", "Bone/bone2"];
+    protected flashSpriteNodePaths: string[] = ["PIC", "Bone/bone1", "Bone/bone2"];
 
     public reset() {
-        let bone1UITransform: UITransform = this.spriteNodes[0].getComponent(UITransform);
-        let bone2UITransform: UITransform = this.spriteNodes[1].getComponent(UITransform);
+        let bone1UITransform: UITransform = this.spriteNodes[1].getComponent(UITransform);
+        let bone2UITransform: UITransform = this.spriteNodes[2].getComponent(UITransform);
         const W: number = 8;
         if (bone1UITransform.width !== W) {
             bone1UITransform.width = W;

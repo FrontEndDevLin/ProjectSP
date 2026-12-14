@@ -40,9 +40,11 @@ export default class Item_UPack_FreeDrone extends ItemSpec {
     public onExitWave(): void {
         for (let nodeId in this.nodeMap) {
             let nodeInfo = this.nodeMap[nodeId];
-            nodeInfo.ctx.destory();
-            nodeInfo.ctx = null;
-            nodeInfo.node.removeFromParent();
+            if (nodeInfo.ctx) {
+                nodeInfo.ctx.destory();
+                nodeInfo.ctx = null;
+                nodeInfo.node.removeFromParent();
+            }
         }
         this.nodeMap = {};
     }

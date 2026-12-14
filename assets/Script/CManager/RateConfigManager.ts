@@ -121,4 +121,8 @@ export default class RateConfigManager extends OBT_UIManager {
 
         return quality;
     }
+
+    protected onDestroy(): void {
+        RateConfigManager.instance = null;
+    }
 }

@@ -40,6 +40,10 @@ export class PropIntro_Tooltips extends OBT_Component {
             case "hp_steal": {
                 intro = intro.replace("o", item.val + "");
             } break;
+            case "harvest": {
+                let harvestRatio: number = CHRManager.instance.propCtx.getPropRealValue("harvest_ratio");
+                intro = intro.replace("o", item.val + "").replace("b", harvestRatio + "%");
+            } break;
         }
 
         this.view("Container/Content/Intro").getComponent(RichText).string = intro;

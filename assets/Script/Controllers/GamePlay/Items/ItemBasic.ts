@@ -22,7 +22,7 @@ export default class ItemBasic {
     public props: ItemInfo.I_Item;
 
     public count: number = 0;
-    // 当前价格=(基础价格+当前波次+(基础价格*0.1*当前波次)*角色属性'%道具价格')
+    // 当前价格=(基础价格+当前波次+(基础价格*0.1*当前波次))*角色属性'%道具价格'
     public real_price: number;
     public recover_price: number;
 
@@ -39,7 +39,7 @@ export default class ItemBasic {
             const props: ItemInfo.I_Item = copyObject(itemData);
             this.props = props;
             if (itemData.global === ItemInfo.Global.ITEM) {
-                let wave: number = ProcessManager.instance.waveRole.wave
+                let wave: number = ProcessManager.instance.waveRole.wave;
                 this.real_price = Math.round(this.props.price + wave + (this.props.price * 0.1 * wave) * CHRManager.instance.propCtx.getPropRealValue("item_price"));
                 this.recover_price = Math.ceil(this.real_price * 0.25);
             }

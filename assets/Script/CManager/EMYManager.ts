@@ -83,8 +83,12 @@ export default class EMYManager extends OBT_UIManager {
     }
 
     public initRootNode() {
-        this.alertRootNode = this.mountEmptyNode({ nodeName: "AlertBox", parentNode: ProcessManager.instance.unitRootNode });
-        this.enemyRootNode = this.mountEmptyNode({ nodeName: "EnemyBox", parentNode: ProcessManager.instance.unitRootNode });
+        if (!this.alertRootNode) {
+            this.alertRootNode = this.mountEmptyNode({ nodeName: "AlertBox", parentNode: ProcessManager.instance.unitRootNode });
+        }
+        if (!this.enemyRootNode) {
+            this.enemyRootNode = this.mountEmptyNode({ nodeName: "EnemyBox", parentNode: ProcessManager.instance.unitRootNode });
+        }
         this.particleCtrl.initRootNode();
     }
 
@@ -260,7 +264,7 @@ export default class EMYManager extends OBT_UIManager {
     }
 
     private _isEliteEnemy(enemyType: string): boolean {
-        return this._waveRole.wave_type === GameConfigInfo.WAVE_TYPE.ELITE && enemyType.indexOf('Elite_') !== -1;
+        return this._waveRole.wave_type === GameConfigInfo.WAVE_TYPE.ELITE && enemyType.indexOf('Elite') !== -1;
     }
     private _hasEliteEnemy(): boolean {
         return Object.keys(this.eliteEnemyStatus).length > 0;
@@ -402,6 +406,10 @@ export default class EMYManager extends OBT_UIManager {
         delete this.enemyMap[nodeId];
         if (this.eliteEnemyStatus[nodeId]) {
             delete this.eliteEnemyStatus[nodeId];
+
+            if (!this._hasEliteEnemy()) {
+                OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.ELITE_ENEMY_CLEAN_OFF);
+            }
         }
     }
     // 移除enemyRootNode下所有节点
@@ -445,7 +453,10 @@ export default class EMYManager extends OBT_UIManager {
     }
 
     protected onDestroy(): void {
+        this.particleCtrl.onDestory();
+        this.particleCtrl = null;
         OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.TIME_REDUCE_TINY, this._loadEnemy, this);
+        EMYManager.instance = null;
     }
 
     update(deltaTime: number) {

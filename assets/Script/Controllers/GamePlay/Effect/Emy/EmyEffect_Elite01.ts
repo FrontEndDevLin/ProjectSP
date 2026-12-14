@@ -6,10 +6,11 @@ const { ccclass, property } = _decorator;
 
 @ccclass('EmyEffect_Elite01')
 export class EmyEffect_Elite01 extends EmyEffect {
-    protected spriteNodePaths: string[] = ["Shell", "Core"];
+    protected spriteNodePaths: string[] = ["Shell", "Inner", "Core", "Core2"];
+    protected flashSpriteNodePaths: string[] = ["Shell", "Inner", "Core2"];
 
     public breakShell() {
-        this.animationComps[0].play("Break");
+        this.animationComps["Shell"].play("Break");
 
         let curPosition: Vec3 = this.ref.node.position;
         let shellBreakPoints: Vec3[] = [];
@@ -22,6 +23,7 @@ export class EmyEffect_Elite01 extends EmyEffect {
 
         EMYManager.instance.particleCtrl.createGroupDieParticle(shellBreakPoints, 2);
         this.spriteNodes[0].active = false;
+        this.flashSpriteNodePaths = ["Inner"];
     }
 
     public breakCore() {

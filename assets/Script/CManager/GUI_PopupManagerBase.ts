@@ -35,6 +35,9 @@ export default class GUI_PopupManagerBase extends OBT_UIManager {
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.CORE_UPGRADE_TIMEOUT, this.clearQueue, this);
     }
     public initRootNode() {
+        if (this.popupRootNode) {
+            return;
+        }
         this.popupRootNode = this.mountEmptyNode({ nodeName: this.rootNodeName, parentNode: ProcessManager.instance.uiRootNode });
     }
     private initPopupNode() {
@@ -65,7 +68,9 @@ export default class GUI_PopupManagerBase extends OBT_UIManager {
     protected popQueue(event: EventTouch) {
         let popupName = this.queue[0]
         let closeFn: Function = this.popupMethodsMap[popupName][1];
-        closeFn.call(this, event);
+        if (closeFn) {
+            closeFn.call(this, event);
+        }
         this.queue.shift();
 
         let nextPopupName: number = this.queue[0];
@@ -88,7 +93,7 @@ export default class GUI_PopupManagerBase extends OBT_UIManager {
      * showMask方法, 当前mask是否可见
      */
     protected showMask(visiable: boolean = this.maskVisiable) {
-        this.maskNode.getComponent(UIOpacity).opacity = visiable ? 100 : 0;
+        this.maskNode.getComponent(UIOpacity).opacity = visiable ? 255 : 0;
         this.popupRootNode.addChild(this.maskNode);
     }
     protected hideMask() {
@@ -97,4 +102,12 @@ export default class GUI_PopupManagerBase extends OBT_UIManager {
 
     protected touchMask(event: EventTouch) {}
     protected startTouchMask(event: EventTouch) {}
+
+    protected onDestroy(): void {
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.CORE_SELECT_TIMEOUT, this.clearQueue, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.LEVEL_UP_TIMEOUT, this.clearQueue, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.PREPARE_TIMEOUT, this.clearQueue, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.CORE_UPGRADE_TIMEOUT, this.clearQueue, this);
+        GUI_PopupManagerBase.instance = null;
+    }
 }

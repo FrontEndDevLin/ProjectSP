@@ -21,7 +21,7 @@ export class Emy_Elite02 extends EmyElite {
     protected weapon2Ctx: Weapon_Emy_SurroundBullet;
 
     protected effectName: string = "EmyEffect_Elite02";
-    // protected effect: EmyEffect_Elite01;
+    // protected effect: EmyEffect_Elite02;
 
     protected showHpBar: boolean = true;
 

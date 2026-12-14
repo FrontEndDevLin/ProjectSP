@@ -1,5 +1,5 @@
 import { _decorator, Component, Node, v2, v3, Vec2, Vec3 } from 'cc';
-import { SCREEN_HEIGHT, SCREEN_WIDTH } from './Namespace';
+import { COLOR, SCREEN_HEIGHT, SCREEN_WIDTH } from './Namespace';
 const { ccclass, property } = _decorator;
 
 // 计算两点距离
@@ -125,10 +125,4 @@ export const getSortMatrix = function(count: number): number[] {
     count -= cnt;
   }
   return res;
-}
-
-export const COLOR = {
-  NORMAL: "#F5F5F5",
-  SUCCESS: "#67C23A",
-  DANGER: "#F56C6C"
 }

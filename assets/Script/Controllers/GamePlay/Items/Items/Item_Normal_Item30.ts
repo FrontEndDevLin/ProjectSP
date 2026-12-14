@@ -2,7 +2,6 @@ import WarCoreManager from "db://assets/Script/CManager/WarCoreManager";
 import CHRManager from "../../../../CManager/CHRManager";
 import { CHRInfo } from "../../../../Common/Namespace";
 import ItemSpec from "../ItemSpec";
-import ItemSpecial from "../ItemSpecial";
 import Item_WarCore_ScatterWarCore from "../WarCore/Item_WarCore_ScatterWarCore";
 import BulletManager from "db://assets/Script/CManager/BulletManager";
 

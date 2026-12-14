@@ -124,8 +124,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 1480,
-      "height": 2600
+      "width": 2600,
+      "height": 1480
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -155,13 +155,13 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 14,
+      "g": 16,
+      "b": 20,
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "ca137cf9-de8b-4c7a-8cec-97a0e49402d4@f9941",
+      "__uuid__": "7d8f9b89-4fd1-4c9f-a3ab-38ec7cded7ca@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -192,6 +192,8 @@
       "__id__": 0
     },
     "fileId": "6cHCRU1VpPQrTnXR/pMUhe",
+    "instance": null,
+    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {

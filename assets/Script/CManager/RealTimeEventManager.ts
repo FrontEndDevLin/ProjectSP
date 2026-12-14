@@ -5,6 +5,7 @@ import WarCoreManager from './WarCoreManager';
 import { GamePlayEventOptions } from '../Common/Namespace';
 import MapManager from './MapManager';
 import { BehaviorBase } from '../Controllers/GamePlay/AtkBehavior/BehaviorBase';
+import { HP_STATUS } from './CHRManager';
 const { ccclass, property } = _decorator;
 
 /**
@@ -87,6 +88,12 @@ export default class RealTimeEventManager extends OBT_UIManager {
         WarCoreManager.instance.onRealTimeEvent('onStandingStatusLeave');
     }
 
+    // 战斗中角色生命值变化触发
+    public onHpChange(hpStatus: HP_STATUS) {
+        ItemsManager.instance.onRealTimeEvent('onHpChange', hpStatus);
+        WarCoreManager.instance.onRealTimeEvent('onHpChange', hpStatus);
+    }
+
     // 暴击触发
     public onCtiticalAttack() {
         // MapManager.instance.onRealTimeEvent("onCtiticalAttack");
@@ -97,5 +104,9 @@ export default class RealTimeEventManager extends OBT_UIManager {
     public onUpdate(dt: number) {
         ItemsManager.instance.onRealTimeEvent('onUpdate', dt);
         WarCoreManager.instance.onRealTimeEvent('onUpdate', dt);
+    }
+
+    protected onDestroy(): void {
+        RealTimeEventManager.instance = null;
     }
 }

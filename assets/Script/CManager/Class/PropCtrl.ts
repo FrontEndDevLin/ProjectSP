@@ -8,6 +8,7 @@ import ProcessManager from "../ProcessManager";
 import { BaseCtrl } from "./BaseCtrl";
 import GUI_GamePlayManager from "../GUI_GamePlayManager";
 import Profit from "./Profit";
+import RealTimeEventManager from "../RealTimeEventManager";
 
 /**
  * TODO: 升级逻辑
@@ -67,8 +68,9 @@ export default class PropCtrl extends BaseCtrl {
         if (n === 0) {
             return;
         }
+
+        let maxHP: number = this.propMap["hp"].real_val;
         if (n > 0) {
-            let maxHP: number = this.propMap["hp"].real_val;
             if (this._curHP === maxHP) {
                 return;
             }
@@ -77,6 +79,7 @@ export default class PropCtrl extends BaseCtrl {
             this._curHP = this._curHP + n < 0 ? 0 : this._curHP + n;
         }
         OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.HP_CHANGE, this._curHP);
+        RealTimeEventManager.instance.onHpChange({ curHp: this._curHP, maxHp: maxHP });
     }
     public getCurrentHP(): number {
         return this._curHP;
@@ -124,6 +127,13 @@ export default class PropCtrl extends BaseCtrl {
         })
     }
 
+    public getPropsData(): CHRInfo.PropValMap {
+        let data: CHRInfo.PropValMap = {};
+        for (let prop in this.propMap) {
+            data[prop] = this.propMap[prop].val;
+        }
+        return data;
+    }
     private _getPropsList(group?: CHRInfo.GroupKeys): CHRInfo.Prop[] {
         const propList: CHRInfo.Prop[] = [];
         const propKeyList: string[] = this.propGroup[group];
@@ -154,8 +164,6 @@ export default class PropCtrl extends BaseCtrl {
             }
         }
         // console.log(this.propMap)
-        // 保存对存档数据的引用，修改这里即可同步修改到存档
-        // this._syncPropList();
     }
 
     private _getPreUpgradeProps(): string[] {
@@ -341,30 +349,31 @@ export default class PropCtrl extends BaseCtrl {
         }
 
         let buff: CHRInfo.Buff[] = copyObject(buffList);
-        this.tempBuffMap[this.buffId] = {
+        this.tempBuffMap[++this.buffId] = {
             buffList: buff,
             expireTime: effectTime
         };
-        this.buffId++;
 
         this.upgradePropByBuff(buff);
 
         return this.buffId + "";
     }
 
-    public removeTempBuff(buffId: string) {
+    public removeTempBuff(buffId: string): boolean {
         if (!this.tempBuffMap[buffId]) {
             return false;
         }
         let buff = this.tempBuffMap[buffId];
-        let buffList = [];
+        let buffList: CHRInfo.Buff[] = [];
         for (let item of buff.buffList) {
             buffList.push({
-                [item.prop]: -item.value
+                prop: item.prop,
+                value: -item.value
             });
         }
         this.upgradePropByBuff(buffList);
         delete this.tempBuffMap[buffId];
+        return true;
     }
 
     public removeAllTempBuff() {
@@ -394,5 +403,11 @@ export default class PropCtrl extends BaseCtrl {
                 this._hpRecTime = 0;
             }
         }
+    }
+
+    public onDestory(): void {
+        super.onDestory();
+        this.propMap = {};
+        this.tempBuffMap = {};
     }
 }

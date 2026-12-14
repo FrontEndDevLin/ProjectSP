@@ -6,7 +6,8 @@ const { ccclass, property } = _decorator;
 
 @ccclass('EmyEffect_Elite02')
 export class EmyEffect_Elite02 extends EmyEffect {
-    protected spriteNodePaths: string[] = ["Core"];
+    protected spriteNodePaths: string[] = ["Core/S1", "Core/S2", "Core/S3", "Core/S4"];
+    protected flashSpriteNodePaths: string[] = ["Core/S1", "Core/S2", "Core/S3", "Core/S4"];
 
     public breakShell() {
         // this.animationComps[0].play("Break");

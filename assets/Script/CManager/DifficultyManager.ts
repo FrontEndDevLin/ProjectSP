@@ -33,6 +33,10 @@ export default class DifficultyManager extends OBT_UIManager {
         return this.currentDifficulty.emy_growth[emyCode];
     }
 
+    protected onDestroy(): void {
+        DifficultyManager.instance = null;
+    }
+
     update(deltaTime: number) {
         
     }

@@ -54,11 +54,12 @@ export default class Item_UPack_Overload extends ItemSpec {
             { prop: "atk_spd", value: this.val_3 },
             { prop: "ctl", value: this.val_4 }
         ];
-        this.buffId = CHRManager.instance.propCtx.upgradePropByTempBuff(buffList, -1);
+        this.buffId = CHRManager.instance.upgradePropByTempBuff(buffList, -1);
+        console.log(this.buffId);
     }
 
     private resetProps() {
-        CHRManager.instance.propCtx.removeTempBuff(this.buffId);
+        CHRManager.instance.removeTempBuff(this.buffId);
     }
 
     public onUse() {

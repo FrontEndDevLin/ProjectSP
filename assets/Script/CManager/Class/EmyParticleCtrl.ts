@@ -28,6 +28,9 @@ export class EmyParticleCtrl extends BaseCtrl {
     }
 
     public initRootNode() {
+        if (this.dieParticleRootNode) {
+            return;
+        }
         this.dieParticleRootNode = OBT.instance.uiManager.mountEmptyNode({ nodeName: "DieParticleBox", parentNode: ProcessManager.instance.particleRootNode });
     }
 
@@ -63,6 +66,13 @@ export class EmyParticleCtrl extends BaseCtrl {
         locList.forEach((loc: Vec3) => {
             this.createDieParticle(loc, count, 100);
         })
+    }
+
+    public onDestory(): void {
+        super.onDestory();
+        this._nodePool.clear();
+        this.dieParticleRootNode = null;
+        EmyParticleCtrl.instance = null;
     }
 }
 

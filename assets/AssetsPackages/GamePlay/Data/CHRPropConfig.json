@@ -21,7 +21,7 @@
             "forward_val": true,
             "percent": false,
             "intro": "每o秒, 恢复1生命值 ( b生命值/秒 )",
-            "ico": "hp"
+            "ico": "hp_rec"
         },
         "hp_steal": {
             "prop": "hp_steal",
@@ -31,7 +31,7 @@
             "forward_val": true,
             "percent": true,
             "intro": "你的攻击有o%的几率为你恢复1生命值",
-            "ico": "hp"
+            "ico": "hp_steal"
         },
         "dmg": {
             "prop": "dmg",
@@ -133,6 +133,34 @@
             "intro": "介绍文本",
             "ico": "luck"
         },
+        "harvest": {
+            "prop": "harvest",
+            "txt": "收获",
+            "val": 0,
+            "basic_val": 0,
+            "forward_val": true,
+            "percent": false,
+            "intro": "波次结束时获得o几何币和经验, 波次开始时增加b",
+            "ico": "luck"
+        },
+        "harvest_ratio": {
+            "prop": "harvest_ratio",
+            "txt": "收获比例",
+            "val": 5,
+            "basic_val": 0,
+            "forward_val": true,
+            "percent": true,
+            "intro": "隐藏属性"
+        },
+        "auto_pick_rate": {
+            "prop": "auto_pick_rate",
+            "txt": "自动拾取概率",
+            "val": 0,
+            "basic_val": 0,
+            "forward_val": true,
+            "percent": true,
+            "intro": "隐藏属性"
+        },
         "exp_eff": {
             "prop": "exp_eff",
             "txt": "%经验加成",
@@ -164,7 +192,8 @@
             "prop": "trophy_to_chest",
             "txt": "战利品变成宝箱概率",
             "val": 0,
-            "basic_val": 50,
+            "basic_val": 1,
+            "basic_val_": 50,
             "forward_val": true,
             "percent": false
         },
@@ -176,10 +205,19 @@
             "forward_val": false,
             "percent": true,
             "intro": "介绍文本"
+        },
+        "pick_rec_hp_rate": {
+            "prop": "pick_rec_hp_rate",
+            "txt": "拾取几何币回复生命的概率",
+            "val": 0,
+            "basic_val": 0,
+            "forward_val": true,
+            "percent": true,
+            "intro": "隐藏属性"
         }
     },
     "prop_group": {
-        "major": ["hp", "hp_rec", "hp_steal", "dmg", "range_dmg", "melee_dmg", "range", "atk_spd", "ctl", "def", "spd", "avd", "luck"],
+        "major": ["hp", "hp_rec", "hp_steal", "dmg", "range_dmg", "range", "atk_spd", "ctl", "def", "spd", "avd", "harvest"],
         "sub": ["exp_eff", "pen_dmg", "pick_range", "item_price"],
         "unvisiable": ["trophy_to_chest"]
     },
@@ -196,6 +234,7 @@
         "def": [1, 2, 3, 4],
         "spd": [3, 6, 9, 12],
         "avd": [3, 6, 9, 12],
-        "luck": [5, 10, 15, 20]
+        "luck": [5, 10, 15, 20],
+        "harvest": [4, 8, 12, 16]
     }
 }

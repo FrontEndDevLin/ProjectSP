@@ -18,6 +18,9 @@ export default class MapManager extends OBT_UIManager {
     }
 
     public initMap() {
+        if (this._mapNode) {
+            return;
+        }
         this._mapNode = this.showPrefab({ prefabPath: "Map", scriptName: "NONE", parentNode: ProcessManager.instance.mapRootNode });
     }
 
@@ -54,7 +57,7 @@ export default class MapManager extends OBT_UIManager {
 
     protected onDestroy(): void {
         console.log('销毁地图管理ing')
-
+        this._mapNode = null;
         MapManager.instance = null;
     }
 }

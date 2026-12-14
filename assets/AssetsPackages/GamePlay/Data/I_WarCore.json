@@ -40,7 +40,8 @@
                 }
             ],
             "weapon": "Weapon_Chr_Scatter",
-            "upgrade_pool": ["Mirror", "Fission", "Penetrate", "Readyfor", "Overload"]
+            "upgrade_pool_": ["Mirror", "Fission", "Penetrate", "Readyfor", "Overload"],
+            "upgrade_pool": ["Penetrate", "Readyfor", "Overload"]
         },
         "RhombusPunchWarCore": {
             "code": "RhombusPunchWarCore",
@@ -91,7 +92,7 @@
             "upgrade_pool": ["MoreDrone", "FreeDrone", "PowerInsurance", "Penetrate"]
         }
     },
-    "pub_war_core": ["ScatterWarCore", "RhombusPunchWarCore", "DroneWarCore"],
+    "pub_war_core": ["ScatterWarCore", "DroneWarCore"],
     "upgrade_pack_def": {
         "Mirror": {
             "code": "Mirror",
@@ -101,7 +102,7 @@
             "name": "镜像",
             "intro": "有o概率朝相反方向发射飞弹",
             "type": 2,
-            "ico": "doublebow",
+            "ico": "common-upgrade-pack",
             "buff_list": [
                 {
                     "prop": "range_dmg",
@@ -117,7 +118,7 @@
             "name": "裂变",
             "intro": "散射攻击击败敌人时, 会生成o发飞弹",
             "type": 2,
-            "ico": "scatter",
+            "ico": "common-upgrade-pack",
             "weapon": "Weapon_Chr_Fission"
         },
         "Penetrate": {
@@ -128,7 +129,7 @@
             "name": "贯穿",
             "intro": "核心的攻击获得o层穿透",
             "type": 2,
-            "ico": "scatter",
+            "ico": "common-upgrade-pack",
             "buff_list": [
                 {
                     "prop": "pen_dmg",
@@ -144,7 +145,7 @@
             "name": "蓄势",
             "intro": "每击败o个敌人, 永久提升b%暴击, 上限为i%, 当达到上限时, 获得t分裂",
             "type": 2,
-            "ico": "scatter"
+            "ico": "common-upgrade-pack"
         },
         "Overload": {
             "code": "Overload",
@@ -154,7 +155,7 @@
             "name": "超载",
             "intro": "在o次攻击过后, 接下来的b次攻击附带i%攻击速度和t%暴击几率",
             "type": 2,
-            "ico": "scatter"
+            "ico": "common-upgrade-pack"
         },
         "BreakPunch": {
             "code": "BreakPunch",
@@ -192,7 +193,7 @@
             "name": "困兽",
             "intro": "在被包围时增益属性翻倍",
             "type": 2,
-            "ico": "scatter",
+            "ico": "common-upgrade-pack",
             "buff_list": [
                 {
                     "prop": "melee_dmg",
@@ -216,7 +217,7 @@
             "name": "气场",
             "intro": "当站立不动时, 散发气场减缓周围敌人移动速度",
             "type": 2,
-            "ico": "scatter",
+            "ico": "common-upgrade-pack",
             "weapon": "Weapon_Chr_MentalAura"
         },
         "MoreDrone": {
@@ -227,7 +228,7 @@
             "name": "增援",
             "intro": "增加o无人机, 大幅提升无人机的子弹速度",
             "type": 2,
-            "ico": "scatter"
+            "ico": "common-upgrade-pack"
         },
         "FreeDrone": {
             "code": "FreeDrone",
@@ -237,7 +238,7 @@
             "name": "自由无人机",
             "intro": "每os, 朝随机位置发射1无人机, 自动攻击附近的敌人, 持续bs",
             "type": 2,
-            "ico": "scatter",
+            "ico": "common-upgrade-pack",
             "weapon": "Weapon_Chr_FreeDrone"
         },
         "PowerInsurance": {
@@ -248,7 +249,7 @@
             "name": "火力保障",
             "intro": "增加o无人机, 所有无人机造成的最低伤害为b",
             "type": 2,
-            "ico": "scatter"
+            "ico": "common-upgrade-pack"
         }
     }
 }

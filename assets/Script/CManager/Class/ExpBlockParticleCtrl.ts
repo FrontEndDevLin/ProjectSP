@@ -28,6 +28,9 @@ export class ExpBlockParticleCtrl extends BaseCtrl {
     }
 
     public initRootNode() {
+        if (this.particleRootNode) {
+            return;
+        }
         this.particleRootNode = OBT.instance.uiManager.mountEmptyNode({ nodeName: "ExpBlockParticleBox", parentNode: ProcessManager.instance.particleRootNode });
     }
 
@@ -57,6 +60,13 @@ export class ExpBlockParticleCtrl extends BaseCtrl {
             scriptComp.init();
             OBT.instance.uiManager.mountNode({ node: particleNode, parentNode: this.particleRootNode });
         }
+    }
+
+    public onDestory(): void {
+        super.onDestory();
+        this._nodePool.clear();
+        this.particleRootNode = null;
+        ExpBlockParticleCtrl.instance = null;
     }
 }
 

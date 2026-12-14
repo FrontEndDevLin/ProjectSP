@@ -103,7 +103,7 @@ export default class BulletManager extends OBT_UIManager {
         let bulletConfig: GameConfigInfo.BulletPreloadConfig[] = [];
         for (let code in this.iBulletData) {
             // count后续可根据当前波次调整
-            bulletConfig.push({ code, count: 50 });
+            bulletConfig.push({ code, count: 150 });
         }
         this.preloadBullet(bulletConfig);
 
@@ -117,7 +117,9 @@ export default class BulletManager extends OBT_UIManager {
     //     }
     // }
     public initRootNode() {
-        this.bulletRootNode = this.mountEmptyNode({ nodeName: "BulletBox", parentNode: ProcessManager.instance.unitRootNode });
+        if (!this.bulletRootNode) {
+            this.bulletRootNode = this.mountEmptyNode({ nodeName: "BulletBox", parentNode: ProcessManager.instance.unitRootNode });
+        }
         this.particleCtrl.initRootNode();
     }
 
@@ -298,6 +300,12 @@ export default class BulletManager extends OBT_UIManager {
     }
     public getBoostSpeed(bulletId: string): number {
         return this.boostSpeedMap[bulletId] || 0;
+    }
+
+    protected onDestroy(): void {
+        this.particleCtrl.onDestory();
+        this.particleCtrl = null;
+        BulletManager.instance = null;
     }
 
     update(deltaTime: number) {

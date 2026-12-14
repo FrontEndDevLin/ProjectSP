@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Prefab, Vec3, tween, v3, find } from 'cc';
+import { _decorator, Component, Node, Prefab, Vec3, tween, v3, find, Sprite, UITransform, size, input, Input, EventKeyboard, KeyCode, Director, Game, game } from 'cc';
 import OBT_UIManager from '../Manager/OBT_UIManager';
 import MapManager from '../CManager/MapManager';
 import CHRManager from '../CManager/CHRManager';
@@ -19,6 +19,7 @@ import GUI_TooltipsManager from './GUI_TooltipsManager';
 import DifficultyManager from './DifficultyManager';
 import WeaponManager from './WeaponManager';
 import WarCoreManager from './WarCoreManager';
+import { MODULE_TYPE } from '../Manager/OBT_ModuleManager';
 const { ccclass, property } = _decorator;
 
 const CORE_SELECT_TIME: number = 5555;
@@ -98,8 +99,20 @@ export default class ProcessManager extends OBT_UIManager {
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.CORE_UPGRADE_FINISH, this._finishCoreUpgrade, this);
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.CHEST_OPEN_FINISH, this._finishChestOpen, this);
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.HP_CHANGE, this._checkGameOver, this);
+        OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.ELITE_ENEMY_CLEAN_OFF, this._checkGamePass, this);
 
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.DROP_ITEM_RECOVER_FINISH, this._finishDropItemRecovery, this);
+
+        input.on(Input.EventType.KEY_DOWN, this._keyDown, this);
+    }
+
+    private _keyDown(event: EventKeyboard) {
+        if (event.keyCode == KeyCode.KEY_P) {
+            this.pauseGame();
+        }
+        // if (event.keyCode == KeyCode.KEY_R) {
+        //     Director.instance.resume();
+        // }
     }
 
     protected initRootNode() {
@@ -120,28 +133,20 @@ export default class ProcessManager extends OBT_UIManager {
         CHRManager.instance.initCompass();
         GUI_GamePlayManager.instance.initGamePlayGUI();
         GUI_GamePlayManager.instance.initPrepareGUI();
+        GUI_GamePlayManager.instance.initSettleRootNode();
+        GUI_GamePlayManager.instance.initPauseGUI();
         GUI_PopupManager.instance.initRootNode();
         GUI_TooltipsManager.instance.initRootNode();
         CHRManager.instance.loadCHR();
         WarCoreManager.instance.setWarCoreRootNode(CHRManager.instance.chrNode);
     }
     private _initSave(isNewGame: boolean) {
-        if (isNewGame) {
-            // saveCtrl用普通类实现
-            this.saveCtrl = new SaveCtrl();
-            // 先加载存档，后续管理类再从存档中拿取数据
-            this.saveCtrl.initSave();
-        } else {
-            // 需要做读取存档时，判断storage里有没有存档，有则读取存档；没有则读取InitSave.json
-            let hasSaveDoc: boolean = true;
-            if (hasSaveDoc) {
-                // 临时用InitSave.json中的存档, 后续要从storage中读取
-                this.saveCtrl.initSave();
-            }
-        }
+        // saveCtrl用普通类实现
+        this.saveCtrl = new SaveCtrl();
+        this.saveCtrl.initSave(isNewGame);
         if (this.saveCtrl.save.wave > 1) {
             this.saveCtrl.isOldDoc = true;
-            const currentWave: number = this.saveCtrl.save.wave - 1;
+            const currentWave: number = this.saveCtrl.save.wave;
             this.waveRole = this.gameConfig.waves[currentWave - 1];
         }
     }
@@ -152,6 +157,25 @@ export default class ProcessManager extends OBT_UIManager {
         DropItemManager.instance.initRootNode();
         DamageManager.instance.initRootNode();
         // OBT.instance.printStructure()
+    }
+
+    public pauseGame() {
+        if (Director.instance.isPaused()) {
+            return;
+        }
+        GUI_GamePlayManager.instance.showPauseGUI();
+        Director.instance.pause();
+    }
+    public resumeGame() {
+        if (!Director.instance.isPaused()) {
+            return;
+        }
+        GUI_GamePlayManager.instance.hidePauseGUI();
+        Director.instance.resume();
+    }
+    public returnMenu() {
+        // game.restart();
+        OBT.instance.moduleManager.enterModule(MODULE_TYPE.START_MENU);
     }
 
     // 最开始
@@ -165,16 +189,21 @@ export default class ProcessManager extends OBT_UIManager {
 
         // 当有旧存档时并且波次大于1时, 进入当前波次的准备界面而不是直接进入战斗
         // 存档还需存储当前波次商店的道具
-        if (this.saveCtrl.save.wave > 1) {
-            console.log('有旧存档, 进入当前波次的准备界面');
+        if (this.saveCtrl.save && this.saveCtrl.save.wave > 0 && !this.saveCtrl.isNewGame) {
             this.gameNode = GAME_NODE.PREPARE;
-            this.scheduleOnce(() => {
+            // this.scheduleOnce(() => {
                 this._nextStep();
-            }, 0.5)
+            // }, 0.5)
         } else {
             this._loadWave();
         }
     }
+
+    // 重新开始游戏
+    public restartGame() {
+        this.startGame(true);
+    }
+
     private _nextWave() {
         this.saveCtrl.save.wave++;
         this._loadWave();
@@ -206,6 +235,8 @@ export default class ProcessManager extends OBT_UIManager {
         EMYManager.instance.setSpawnRole();
         DropItemManager.instance.initRateMap();
 
+        GUI_GamePlayManager.instance.removeGameOverGUI();
+
         // 显示操作UI, 进入战斗
         GUI_GamePlayManager.instance.showGamePlayGUI();
         CHRManager.instance.showCompass();
@@ -235,6 +266,12 @@ export default class ProcessManager extends OBT_UIManager {
         RealTimeEventManager.instance.onExitWave();
         EMYManager.instance.removeAllEnemy();
         DropItemManager.instance.resRecovery();
+    }
+    private _clearAllUnit() {
+        CHRManager.instance.hideCompass();
+        EMYManager.instance.removeAllEnemy();
+        DropItemManager.instance.resClear();
+        CHRManager.instance.die();
     }
     private _finishDropItemRecovery() {
         this.scheduleOnce(() => {
@@ -361,6 +398,8 @@ export default class ProcessManager extends OBT_UIManager {
             case GAME_NODE.PREPARE: {
                 GUI_GamePlayManager.instance.hideGamePlayGUI();
                 ItemsManager.instance.refreshStoreList(true);
+                // 存档
+                this.saveCtrl.saveGame();
                 GUI_GamePlayManager.instance.showPrepareGUI();
                 this._prepareDuration = PREPARE_TIME;
                 OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.PREPARE_TIME_INIT, this._prepareDuration);
@@ -382,9 +421,46 @@ export default class ProcessManager extends OBT_UIManager {
         }
         OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.GAME_OVER);
         RealTimeEventManager.instance.onExitWave();
-        // temp
-        this.gameNode = GAME_NODE.PASS_LEVEL_UP
-        console.log('游戏结束');
+        this.gameNode = GAME_NODE.GAME_OVER;
+        this._clearAllUnit();
+
+        this.saveCtrl.removeStorageSave();
+
+        this.scheduleOnce(() => {
+            GUI_GamePlayManager.instance.hideGamePlayGUI();
+            GUI_GamePlayManager.instance.showSettleGUI();
+        }, 1);
+    }
+    private _checkGamePass() {
+        if (this.waveRole.final_wave) {
+            OBT.instance.eventCenter.emit(GamePlayEvent.GAME_PALY.FIGHT_PASS);
+            RealTimeEventManager.instance.onExitWave();
+            this.gameNode = GAME_NODE.VICTORY;
+
+            this.saveCtrl.removeStorageSave();
+
+            this.scheduleOnce(() => {
+                this._clearAllUnit();
+                GUI_GamePlayManager.instance.hideGamePlayGUI();
+                GUI_GamePlayManager.instance.showSettleGUI();
+            }, 1);
+        }
+    }
+
+    protected onDestroy(): void {
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.LEVEL_UP_FINISH, this._finishLevelUp, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.PREPARE_FINISH, this._finishPrepare, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.CORE_SELECT_FINISH, this._finishCoreSelect, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.CORE_UPGRADE_FINISH, this._finishCoreUpgrade, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.CHEST_OPEN_FINISH, this._finishChestOpen, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.HP_CHANGE, this._checkGameOver, this);
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.ELITE_ENEMY_CLEAN_OFF, this._checkGamePass, this);
+
+        OBT.instance.eventCenter.off(GamePlayEvent.GAME_PALY.DROP_ITEM_RECOVER_FINISH, this._finishDropItemRecovery, this);
+
+        this.saveCtrl.onDestory();
+        this.saveCtrl = null;
+        ProcessManager.instance = null;
     }
 
     update(dt: number) {

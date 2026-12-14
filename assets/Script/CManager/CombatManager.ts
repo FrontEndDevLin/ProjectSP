@@ -9,6 +9,7 @@ import { EmyBasic1 } from "../Controllers/GamePlay/EMY/EmyBasic1";
 import { CHR } from "../Controllers/GamePlay/CHR/CHR";
 import BulletManager from "./BulletManager";
 import CHRManager from "./CHRManager";
+import ProcessManager from "./ProcessManager";
 
 export interface HitInfo {
     damage: number,
@@ -38,6 +39,9 @@ export default class CombatManager extends OBT_UIManager {
      * 参数，子弹碰撞体，目标碰撞体
      */
     public onBulletHit(bulletCollider: Collider2D, targetCollider: Collider2D) {
+        if (!ProcessManager.instance.isOnPlaying()) {
+            return;
+        }
         switch (bulletCollider.group) {
             case GameCollider.GROUP.CHR_BULLET: {
                 // 子弹击中敌人
@@ -101,7 +105,7 @@ export default class CombatManager extends OBT_UIManager {
 
         enemy.onHit(damageInfo);
         bullet.onHit(damageInfo);
-        CHRManager.instance.onHitEnemy(damageInfo);
+        CHRManager.instance.onEnemyHit(damageInfo);
     }
     protected onCHRHit(bulletCollider: Collider2D, chrCollider: Collider2D) {
         // 角色被击中
@@ -129,5 +133,9 @@ export default class CombatManager extends OBT_UIManager {
         // console.log('角色造成伤害', realDamage);
         chr.onHit(damageInfo);
         bullet.onHit(damageInfo);
+    }
+
+    protected onDestroy(): void {
+        CombatManager.instance = null;
     }
 }

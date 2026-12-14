@@ -7,7 +7,7 @@ import OBT_Component from '../../OBT_Component';
 import OBT_UIManager from '../../Manager/OBT_UIManager';
 import OBT from '../../OBT';
 import CHRManager from '../../CManager/CHRManager';
-import { CHRInfo, GAME_NODE, GamePlayEvent, ItemInfo } from '../../Common/Namespace';
+import { CHRInfo, GAME_NODE, GamePlayEvent, ITEM_QUALITY, ItemCardUIConfigMap, ItemInfo } from '../../Common/Namespace';
 import DropItemManager from '../../CManager/DropItemManager';
 import { getRandomNumber, transportWorldPosition } from '../../Common/utils';
 import ProcessManager from '../../CManager/ProcessManager';
@@ -22,6 +22,7 @@ import ItemsManager from '../../CManager/ItemsManager';
 import { ItemCard } from './GUI_Prepare/ItemCard';
 import Item_WarCore from './Items/WarCore/Item_WarCore';
 import ItemBasic from './Items/ItemBasic';
+import OBT_AudioManager from '../../Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('GUI_GamePlay')
@@ -38,6 +39,8 @@ export class GUI_GamePlay extends OBT_Component {
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.FIGHT_START, this._fightStart, this);
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.TIME_INIT, this._updateCountdownView, this);
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.TIME_REDUCE, this._updateCountdownView, this);
+        OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.FIGHT_PASS, this._fightPass, this);
+        OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.GAME_OVER, this._fightFail, this);
 
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.LEVEL_UP_TIME_INIT, this._updateCountdownView, this);
         OBT.instance.eventCenter.on(GamePlayEvent.GAME_PALY.LEVEL_UP_TIME_REDUCE, this._updateCountdownView, this);
@@ -109,6 +112,12 @@ export class GUI_GamePlay extends OBT_Component {
     private _updateCountdownView(duration) {
         this.view("Countdown").getComponent(Label).string = duration;
     }
+    private _fightPass() {
+        this.view("Countdown").getComponent(Label).string = "通 过";
+    }
+    private _fightFail() {
+        this.view("Countdown").getComponent(Label).string = "战 败";
+    }
 
     private _updateHPBar() {
         let hp: number = CHRManager.instance.propCtx.getPropValue("hp");
@@ -143,13 +152,14 @@ export class GUI_GamePlay extends OBT_Component {
         if (isUnlockWarCore) {
             this.view("CoreInfo").active = true;
             this._coreExpBarWidth = this.view("CoreInfo/EXPWrap/BG").getComponent(UITransform).width;
+            this._updateCoreIcon();
         } else {
             this.view("CoreInfo").active = false;
         }
         return isUnlockWarCore;
     }
 
-    // 展示核心图标, TODO: 强化次数
+    // 展示核心图标
     private _updateCoreIcon() {
         let isUnlockWarCore: boolean = WarCoreManager.instance.getIsUnlockWarCore();
         if (!isUnlockWarCore) {
@@ -158,11 +168,17 @@ export class GUI_GamePlay extends OBT_Component {
         let assets: SpriteFrame = WarCoreManager.instance.iWarCore.getAssets();
         this.view("CoreInfo/Top/CoreWrap/CorePic").getComponent(Sprite).spriteFrame = assets;
 
-        let coreLevel: number = WarCoreManager.instance.coreLevel;
-        if (coreLevel) {
-            this.view("CoreInfo/Top/Reinforce").getComponent(Label).string = `+${coreLevel}`;
-            this.view("CoreInfo/Top/Reinforce").active = true;
-        }
+        // 边框品质
+        let quality: ITEM_QUALITY = WarCoreManager.instance.iWarCore.props.quality || ITEM_QUALITY.LV1;
+        let uiConfg: ItemInfo.CardUIConfig = ItemsManager.instance.itemCardUIConfigMap[quality];
+        this.view("CoreInfo/Top/CoreWrap/Border").getComponent(Sprite).color = uiConfg.borderColor;
+
+        // let coreLevel: number = WarCoreManager.instance.coreLevel;
+        // let uiConfig = 
+        // if (coreLevel) {
+        //     this.view("CoreInfo/Top/Reinforce").getComponent(Label).string = `+${coreLevel}`;
+        //     this.view("CoreInfo/Top/Reinforce").active = true;
+        // }
     }
     
     // 核心经验进度
@@ -172,11 +188,17 @@ export class GUI_GamePlay extends OBT_Component {
         let expBarWidth: number = Math.floor(this._coreExpBarWidth * expCurrent / expTotal);
 
         this.view("CoreInfo/EXPWrap/EXPProg").getComponent(UITransform).width = expBarWidth;
+
+        // 经验条颜色
+        let warCoreLevel: number = WarCoreManager.instance.iWarCore.props.quality;
+        let uiConfg: ItemInfo.CardUIConfig = ItemCardUIConfigMap[warCoreLevel];
+        this.view("CoreInfo/EXPWrap/EXPProg").getComponent(Sprite).color = uiConfg.borderColor;
     }
     // 核心升级，右上角图标(新图标, TODO)
     protected coreLevelUp(){}
 
     protected showPropGUI() {
+        OBT_AudioManager.instance.playAudio("click");
         GUI_PopupManager.instance.showPropBoardPopup();
     }
 
@@ -209,6 +231,8 @@ export class GUI_GamePlay extends OBT_Component {
      * 依次:
      * 隐藏开箱界面
      * 隐藏波次文字
+     * 隐藏核心选择界面
+     * 隐藏核心升级界面
      * 显示遮罩
      * 隐藏侧边属性按钮
      * 显示升级界面
@@ -218,6 +242,8 @@ export class GUI_GamePlay extends OBT_Component {
         this.view("ChestOpenWrap").active = false;
         this.view("Mask").active = true;
         this.view("SidePropBtn").active = false;
+        this.view("CoreSelectWrap").active = false;
+        this.view("CoreUpgradeWrap").active = false;
         // this.view("GUI_Prop").setPosition(v3(-235, -60, 0));
         this.view("GUI_Prop").getComponent(GUI_Prop).initCHRAttrCard();
         this.view("GUI_Prop").active = true;
@@ -239,16 +265,20 @@ export class GUI_GamePlay extends OBT_Component {
 
     private _levelUpTimeout() {
         const cardSlotList: Node[] = this.view("LevelUpWrap/Wrap/Container/StoreWrap/CardWrap").children;
-        let node: Node = cardSlotList[getRandomNumber(0, cardSlotList.length - 1)].children[0];
+        // let node: Node = cardSlotList[getRandomNumber(0, cardSlotList.length - 1)].children[0];
+        let node: Node = cardSlotList[getRandomNumber(0, 2)].children[0];
         node.OBT_param2.autoTouch();
     }
 
     private _updateRefCost(cost: number) {
-        this.view("LevelUpWrap/RefreshBtn/Cost").getComponent(Label).string = `${cost}`;
+        this.view("LevelUpWrap/RefreshBtn/Container/Cost").getComponent(Label).string = `${cost}`;
     }
 
     private _refreshLevelUpList() {
-        CHRManager.instance.propCtx.refreshPreUpgradeList();
+        let res: boolean = CHRManager.instance.propCtx.refreshPreUpgradeList();
+        if (res) {
+            OBT_AudioManager.instance.playAudio("refresh");
+        }
     }
 
     /**
@@ -381,11 +411,13 @@ export class GUI_GamePlay extends OBT_Component {
 
     private _obtainChestItem() {
         ItemsManager.instance.obtainChestItem();
+        OBT_AudioManager.instance.playAudio("buy");
         this._fadeOutChestItemCard();
     }
 
     private _recoverChestItem() {
         ItemsManager.instance.recoverChestItem();
+        OBT_AudioManager.instance.playAudio("click");
         this._fadeOutChestItemCard();
     }
 

@@ -28,10 +28,11 @@ export class ItemCard extends OBT_Component {
     public updateView(item: ItemBasic) {
         let level = item.props.quality || ITEM_QUALITY.LV1;
         let uiConfg: ItemInfo.CardUIConfig = ItemsManager.instance.itemCardUIConfigMap[level];
-        let borderAssets: SpriteFrame = OBT.instance.resourceManager.getSpriteFrameAssets(`Border/${uiConfg.border}`);
-        this.view("Border").getComponent(Sprite).spriteFrame = borderAssets;
+        // let borderAssets: SpriteFrame = OBT.instance.resourceManager.getSpriteFrameAssets(`Border/${uiConfg.border}`);
+        this.view("Border").getComponent(Sprite).color = uiConfg.borderColor;
 
-        this.view("Background").getComponent(Sprite).color = uiConfg.background;
+        this.view("Container/Head/PicWrap/Border").getComponent(Sprite).color = uiConfg.borderColor;
+        // this.view("Background").getComponent(Sprite).color = uiConfg.background;
         this.view("Container/Head/TitleWrap/ItemName").getComponent(Label).color = uiConfg.color;
 
         this.view("Container/Head/TitleWrap/ItemName").getComponent(Label).string = item.props.name;

@@ -145,6 +145,10 @@ export class EmyBasic1 extends OBT_Component {
     }
 
     public onHit(damageInfo: HitInfo) {
+        if (!this.alive) {
+            return;
+        }
+
         if (damageInfo.slowdown) {
             // console.log('TODO: 敌人减速', damageInfo.slowdown);
             // console.log('TODO: 敌人减速时间', damageInfo.slowdownTime);
@@ -183,12 +187,10 @@ export class EmyBasic1 extends OBT_Component {
             this.currentMoveBehavior.doRepel(repel);
         }
 
-        this.onHpReduce();
-
         // TODO: 位置根据当前敌人体型决定，目前是写死
         DamageManager.instance.showDamageTxt({ dmg, position: new Vec3(this.node.position.x + 20, this.node.position.y + 20, 0), isEnemy: true, isCtitical: damageInfo.isCritical });
 
-        if (this.props.c_hp <= 0) {
+        if (this.props.c_hp <= 0 && this.alive) {
             /**
              * 敌人被击杀, 应当把击杀子弹, 子弹方向, 受到伤害等属性记录返回
              */
@@ -198,6 +200,7 @@ export class EmyBasic1 extends OBT_Component {
             RealTimeEventManager.instance.onEnemyDie(dieParams);
             this.die();
         } else {
+            this.onHpReduce();
             // 受击效果
             this.effect.flash();
         }

@@ -1,9 +1,10 @@
-import { _decorator, Component, Label, Node, Sprite, SpriteFrame } from 'cc';
+import { _decorator, Color, Component, Label, Node, Sprite, SpriteFrame } from 'cc';
 import OBT_Component from '../../../OBT_Component';
 import { CHRInfo, GamePlayEvent } from '../../../Common/Namespace';
 import OBT from '../../../OBT';
 import CHRManager from '../../../CManager/CHRManager';
 import GUI_TooltipsManager from '../../../CManager/GUI_TooltipsManager';
+import OBT_AudioManager from '../../../Manager/OBT_AudioManager';
 const { ccclass, property } = _decorator;
 
 @ccclass('CHRAttrItem')
@@ -37,7 +38,7 @@ export class CHRAttrItem extends OBT_Component {
         let index = this.node.OBT_param2 ? this.node.OBT_param2.index : 0;
         let propKey = prop.prop;
         GUI_TooltipsManager.instance.showPropIntroTooltips({ propKey, node: this.node });
-
+        OBT_AudioManager.instance.playAudio("click");
         OBT.instance.eventCenter.emit(GamePlayEvent.GUI.UPDATE_PROP_ITEM_ACTIVE, propKey, index)
     }
 
@@ -46,9 +47,11 @@ export class CHRAttrItem extends OBT_Component {
         let currentIndex: number = this.node.OBT_param2 ? this.node.OBT_param2.index : 0;
         // console.log(prop.prop, currentIndex)
         if (prop.prop === propKey && currentIndex === index) {
-            this.view("Border").getComponent(Sprite).enabled = true;
+            this.view("Bg").active = true;
+            // this.view("BottomLine").getComponent(Sprite).color = new Color(79, 195, 247);
         } else {
-            this.view("Border").getComponent(Sprite).enabled = false;
+            this.view("Bg").active = false;
+            // this.view("BottomLine").getComponent(Sprite).color = new Color(51, 55, 63);
         }
     }
 

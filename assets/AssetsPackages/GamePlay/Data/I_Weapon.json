@@ -137,7 +137,7 @@
             "penetrate": 100,
             "quality": 1,
             "damage": [2],
-            "cd": [4]
+            "cd": [2]
         },
         "Weapon_Chr_BaseFlyBullet": {
             "code": "Weapon_Chr_BaseFlyBullet",

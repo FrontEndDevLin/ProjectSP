@@ -50,7 +50,7 @@ export default class ItemBase {
                 this.recover_price = Math.ceil(this.real_price * 0.25);
             }
             if (itemData.weapon) {
-                this.weaponCtx = WeaponManager.instance.getWeaponCtxById(itemData.weapon);
+                // this.weaponCtx = WeaponManager.instance.getWeaponCtxById(itemData.weapon);
                 if (this.quality) {
                     this.weaponCtx.setQuality(this.quality);
                 }

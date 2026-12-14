@@ -167,13 +167,13 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 34,
+      "g": 211,
+      "b": 238,
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "995fdc38-a80e-46bf-935a-67f542ba831a@f9941",
+      "__uuid__": "9cc6fd45-fa7c-416e-85ef-5d03cb716371@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,

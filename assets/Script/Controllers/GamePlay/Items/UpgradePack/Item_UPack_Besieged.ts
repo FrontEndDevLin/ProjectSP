@@ -41,12 +41,12 @@ export default class Item_UPack_Besieged extends ItemSpec {
                 upgradeBuffList.push(buff);
             }
         }
-        this.buffId = CHRManager.instance.propCtx.upgradePropByTempBuff(upgradeBuffList, -1);
+        this.buffId = CHRManager.instance.upgradePropByTempBuff(upgradeBuffList, -1);
     }
 
     private resetProps() {
         console.log('解除包围, 恢复属性')
-        CHRManager.instance.propCtx.removeTempBuff(this.buffId);
+        CHRManager.instance.removeTempBuff(this.buffId);
     }
 
     // public getIntro(): string {
