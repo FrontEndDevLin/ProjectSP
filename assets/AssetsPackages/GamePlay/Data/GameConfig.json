@@ -27,6 +27,7 @@
             "desc": "普通1",
             "wave_type": 1,
             "max_emy": 30,
+            "duration__": 4,
             "duration": 15,
             "duration_": 2000,
             "preload": {

@@ -41,7 +41,8 @@ export default class ItemBasic {
             if (itemData.global === ItemInfo.Global.ITEM) {
                 let wave: number = ProcessManager.instance.waveRole.wave;
                 this.real_price = Math.round(this.props.price + wave + (this.props.price * 0.1 * wave) * CHRManager.instance.propCtx.getPropRealValue("item_price"));
-                this.recover_price = Math.ceil(this.real_price * 0.25);
+                let recoverRate: number = CHRManager.instance.propCtx.getPropRealValue("recover_price_rate");
+                this.recover_price = Math.ceil(this.real_price * recoverRate);
             }
             this.onInit();
         }

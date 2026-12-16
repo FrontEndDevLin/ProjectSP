@@ -111,7 +111,7 @@ export default class PropCtrl extends BaseCtrl {
             }
         } else {
             if (prop.percent) {
-                if (prop.prop === "pen_dmg") {
+                if (prop.prop === "pen_dmg" || prop.prop === "recover_price_rate") {
                     return getFloatNumber((basicVal + val) / 100, 4);
                 }
                 return getFloatNumber(basicVal + basicVal * val / 100, 4);

@@ -28,6 +28,7 @@
         "pick_range": 0,
         "trophy_to_chest": 0,
         "item_price": 0,
+        "recover_price_rate": 0,
         "pick_rec_hp_rate": 0
     },
     "chr_slot": {

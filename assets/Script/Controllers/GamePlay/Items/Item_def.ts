@@ -10,6 +10,7 @@ import LJXCQ from "./Items/LJXCQ";
 import BDQD from "./Items/BDQD";
 import RTANG from "./Items/RTANG";
 import CQG from "./Items/CQG";
+import DPSP from "./Items/DPSP";
 // import ItemGatheringStorm from "./Items/ItemGatheringStorm";
 // import ItemMoreScatter from "./Items/ItemMoreScatter";
 // import ItemFastScatter from "./Items/ItemFastScatter";
@@ -45,6 +46,7 @@ export namespace Item_def {
     export const Item_BDQD = BDQD;
     export const Item_RTANG = RTANG;
     export const Item_CQG = CQG;
+    export const Item_DPSP = DPSP;
     // export const Item_Blossom = ItemBlossom;
     export const Item_WarCoreBaseWarCore = Item_WarCore_BaseWarCore;
     export const Item_WarCoreScatterWarCore = Item_WarCore_ScatterWarCore;

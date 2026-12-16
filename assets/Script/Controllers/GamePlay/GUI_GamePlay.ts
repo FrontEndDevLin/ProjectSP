@@ -15,7 +15,6 @@ import WarCoreManager from '../../CManager/WarCoreManager';
 import GUI_PopupManager from '../../CManager/GUI_PopupManager';
 import ItemBase from './Items/ItemBase';
 import { CoreUpgradeCard } from './GUI_CoreSelect/CoreUpgradeCard';
-import ItemWarCore from './Items/Items/ItemWarCore';
 import { CoreCard } from './GUI_CoreSelect/CoreCard';
 import { GUI_Prop } from './GUI_Prop';
 import ItemsManager from '../../CManager/ItemsManager';

@@ -285,7 +285,7 @@ export default class ItemsManager extends OBT_UIManager {
         // return props;
     // }
 
-    // 刷新花费, 目前固定为1
+    // 刷新花费
     private _setNextRefreshCost() {
         let wave: number = ProcessManager.instance.waveRole.wave;
         let boost: number = 0;

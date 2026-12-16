@@ -13,7 +13,6 @@ import GUI_GamePlayManager from '../../CManager/GUI_GamePlayManager';
 import WarCoreManager from '../../CManager/WarCoreManager';
 import { GUI_PropWrap } from './GUI_PropWrap';
 import ItemBase from './Items/ItemBase';
-import ItemWarCore from './Items/Items/ItemWarCore';
 import GUI_PopupManager from '../../CManager/GUI_PopupManager';
 import GUI_TooltipsManager from '../../CManager/GUI_TooltipsManager';
 import Item_WarCore from './Items/WarCore/Item_WarCore';

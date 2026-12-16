@@ -192,7 +192,7 @@
             "prop": "trophy_to_chest",
             "txt": "战利品变成宝箱概率",
             "val": 0,
-            "basic_val": 1,
+            "basic_val": 5,
             "basic_val_": 50,
             "forward_val": true,
             "percent": false
@@ -205,6 +205,15 @@
             "forward_val": false,
             "percent": true,
             "intro": "介绍文本"
+        },
+        "recover_price_rate": {
+            "prop": "recover_price_rate",
+            "txt": "%道具回收价格",
+            "val": 0,
+            "basic_val": 25,
+            "forward_val": true,
+            "percent": true,
+            "intro": "隐藏属性.道具回收价格"
         },
         "pick_rec_hp_rate": {
             "prop": "pick_rec_hp_rate",
@@ -219,7 +228,7 @@
     "prop_group": {
         "major": ["hp", "hp_rec", "hp_steal", "dmg", "range_dmg", "range", "atk_spd", "ctl", "def", "spd", "avd", "harvest"],
         "sub": ["exp_eff", "pen_dmg", "pick_range", "item_price"],
-        "unvisiable": ["trophy_to_chest"]
+        "unvisiable": ["trophy_to_chest", "recover_price_rate"]
     },
     "quality_config": {
         "hp": [2, 3, 4, 5],

@@ -535,6 +535,17 @@
             "type": 2,
             "group": 3
         },
+        "DPSP": {
+            "code": "DPSP",
+            "global": 1,
+            "quality": 2,
+            "name": "当铺算盘",
+            "ico": "common-item",
+            "intro": "增加o%回收价格",
+            "price": 32,
+            "type": 2,
+            "group": 3
+        },
         "Item53": {
             "code": "Item53",
             "global": 1,
